@@ -63,6 +63,17 @@ export default function Home() {
 
       <FeaturedPreview />
 
+      <section aria-labelledby="about-story" className="border-t border-border px-6 py-14 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-5xl grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] md:gap-12 items-start">
+          <h2 id="about-story" className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>
+          <div className="space-y-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
+            <p>There was a time when I thought studying at De La Salle University was out of reach. I hadn’t passed the entrance exams of the Big Four, but DLSU gave me another chance. I made the most of it, finding my way through Information Systems, student leadership, and my first experiences as a developer. Graduating with Honorable Mention meant a great deal to me because I knew how uncertain the beginning had been.</p>
+            <p>I started my professional journey before graduating, and it hasn’t always been a straight path. I’ve had moments of doubt, made mistakes, and learned from people who challenged me and believed in me. At Starpay, what began with web development grew into native mobile, backend engineering, and eventually the opportunity to own products like STEP and SPACE. I’m still surprised by how much can change when you’re willing to learn, even before you feel ready.</p>
+            <p>Outside work, I build for the same reason I started: curiosity. Sliver came from wanting a better experience on my own phone, exploring what was available, and trying something different. Looking back, the moments that shaped me most were often the ones that didn’t go according to plan. I’m thankful they led me here, and excited to see where that curiosity takes me next.</p>
+          </div>
+        </div>
+      </section>
+
       <section className="relative border-t border-border px-6 py-16 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-5xl">
           <div className="mb-8">
