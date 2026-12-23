@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -12,6 +12,7 @@ const sections = [
 
 export function SectionNav() {
   const [activeSection, setActiveSection] = useState("projects");
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -41,14 +42,15 @@ export function SectionNav() {
   const handleClick = (id) => {
     const el = document.getElementById(id);
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setActiveSection(id);
+      el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     }
   };
 
   return (
     <div className="sticky top-[60px] z-40 flex justify-center py-3 px-4 -mx-4 sm:top-[68px]">
       <nav
-        className="inline-flex items-center gap-1 rounded-2xl border border-border/60 bg-background/90 backdrop-blur-xl p-1.5 shadow-lg"
+        className="inline-flex items-center gap-1 rounded-[20px] border border-border/70 bg-background/85 backdrop-blur-xl p-1 shadow-sm"
         aria-label="Section navigation"
       >
         {sections.map((section) => {
@@ -58,18 +60,19 @@ export function SectionNav() {
             <button
               key={section.id}
               onClick={() => handleClick(section.id)}
-              className="relative flex items-center gap-1.5 px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-200"
+              aria-current={isActive ? "location" : undefined}
+              className="relative flex min-h-11 items-center gap-1.5 px-3 sm:px-4 text-xs sm:text-sm font-medium rounded-2xl transition-colors duration-200 motion-safe:active:scale-[0.97]"
             >
               {isActive && (
                 <motion.span
                   layoutId="section-pill"
-                  className="absolute inset-0 rounded-xl bg-primary/10 ring-1 ring-primary/25 shadow-sm"
+                  className="absolute inset-0 rounded-2xl bg-secondary ring-1 ring-border"
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
                 />
               )}
               <svg
                 className={cn(
-                  "relative h-4 w-4",
+                  "relative hidden sm:block h-4 w-4",
                   isActive
                     ? "text-primary"
                     : "text-muted-foreground"
@@ -83,7 +86,7 @@ export function SectionNav() {
               </svg>
               <span
                 className={cn(
-                  "relative hidden sm:inline",
+                  "relative",
                   isActive
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"

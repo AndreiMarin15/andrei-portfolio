@@ -2,28 +2,31 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { projects, projectAnchor } from "@/lib/data";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Download } from "lucide-react";
+import { Download, Maximize2 } from "lucide-react";
 
-function ProjectCard({ project, index }) {
+function ProjectCard({ project }) {
   const reduceMotion = useReducedMotion();
   const [isExpanded, setIsExpanded] = useState(false);
+  const [previewLoaded, setPreviewLoaded] = useState(false);
+  const [previewError, setPreviewError] = useState(false);
+  const descriptionId = useId();
   const isLong = project.description.length > 180;
 
   return (
     <motion.article
       id={projectAnchor(project)}
-      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+      initial={false}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: reduceMotion ? 0 : 0.25, delay: reduceMotion ? 0 : Math.min(index * 0.035, 0.18), ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col scroll-mt-[140px] rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40  transition-all duration-300"
+      transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative flex flex-col scroll-mt-[140px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
     >
       {/* Image */}
       {project.image && (
-        <Dialog>
+        <Dialog onOpenChange={(open) => { if (open) { setPreviewLoaded(false); setPreviewError(false); } }}>
         <DialogTrigger asChild>
         <button
           type="button"
@@ -39,31 +42,19 @@ function ProjectCard({ project, index }) {
           />
 
 
-          {/* Click-to-expand hint */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
-            <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs text-white/90 backdrop-blur-sm ring-1 ring-white/10">
-              <svg
-                className="h-3.5 w-3.5"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={2}
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9m11.25-5.25v4.5m0-4.5h-4.5m4.5 0L15 9m-11.25 11.25v-4.5m0 4.5h4.5m-4.5 0L9 15m11.25 5.25v-4.5m0 4.5h-4.5m4.5 0L15 15"
-                />
-              </svg>
-              Expand
-            </span>
-          </div>
+          <span className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-transform motion-safe:group-hover:scale-105">
+            <Maximize2 className="size-4" aria-hidden="true" />
+          </span>
         </button>
         </DialogTrigger>
-        <DialogContent className="w-[calc(100%-2rem)] max-w-5xl p-4 sm:p-6 rounded-2xl" aria-describedby={undefined}>
-          <DialogTitle className="pr-8">{project.title}</DialogTitle>
+        <DialogContent className="w-full max-w-5xl sm:w-[calc(100%-2rem)] p-4 sm:p-6 max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[24px] top-auto bottom-0 left-0 translate-x-0 translate-y-0 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 data-[state=open]:slide-in-from-bottom-5 data-[state=closed]:slide-out-to-bottom-5 data-[state=open]:slide-in-from-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:slide-out-to-left-0 data-[state=closed]:slide-out-to-top-0" aria-describedby={undefined}>
+          <DialogTitle className="pr-12 leading-snug">{project.title}</DialogTitle>
           {project.imageCaption && <p className="text-sm text-muted-foreground">{project.imageCaption}</p>}
-          <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} className="w-full h-auto max-h-[75vh] object-contain rounded-lg" sizes="(max-width: 1024px) 100vw, 1024px" />
+          <div className="relative w-full aspect-[16/10] max-h-[65dvh] overflow-hidden rounded-xl border border-border bg-muted">
+            {!previewLoaded && !previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="status">Loading preview…</div>}
+            {previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="alert">Preview unavailable. Close and try again.</div>}
+            <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill loading="eager" onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} className={`object-contain transition-opacity duration-200 ${previewLoaded ? "opacity-100" : "opacity-0"}`} sizes="(max-width: 1024px) 100vw, 1024px" />
+          </div>
         </DialogContent>
         </Dialog>
       )}
@@ -83,7 +74,7 @@ function ProjectCard({ project, index }) {
 
         <p className="mb-3 text-xs font-medium text-primary">{project.role}</p>
 
-        <p
+        <p id={descriptionId}
           className={`text-sm text-muted-foreground leading-relaxed mb-1 ${
             !isExpanded && isLong ? "line-clamp-3" : ""
           }`}
@@ -95,7 +86,8 @@ function ProjectCard({ project, index }) {
             onClick={() => setIsExpanded(!isExpanded)}
             type="button"
             aria-expanded={isExpanded}
-            className="text-xs min-h-11 self-start text-primary hover:underline font-medium transition-colors mb-2"
+            aria-controls={descriptionId}
+            className="text-xs min-h-11 self-start rounded-full px-3 -ml-3 text-primary hover:bg-secondary font-medium transition-colors mb-2 motion-safe:active:scale-[0.97]"
           >
             {isExpanded ? "← Show less" : "Read more →"}
           </button>
@@ -169,51 +161,73 @@ function ProjectCard({ project, index }) {
   );
 }
 
+const projectFilters = [
+  { id: "all", label: "All" },
+  { id: "mobile", label: "Mobile" },
+  { id: "web", label: "Web" },
+  { id: "internal", label: "Internal" },
+];
+
+const mobileProjects = new Set(["Sliver", "Starpay App", "DLSU Study Bud"]);
+const internalProjects = new Set(["STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]);
+
+function matchesProject(project, filter) {
+  if (filter === "mobile") return mobileProjects.has(project.title);
+  if (filter === "internal") return internalProjects.has(project.title);
+  if (filter === "web") return !mobileProjects.has(project.title);
+  return true;
+}
+
 export function ProjectGrid() {
+  const [filter, setFilter] = useState("all");
+  const reduceMotion = useReducedMotion();
   const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"];
   const rank = (p) => priority.includes(p.title) ? priority.indexOf(p.title) : priority.length;
-  const featured = projects.filter((p) => p.featured).sort((a, b) => rank(a) - rank(b));
-  const other = projects.filter((p) => !p.featured);
+  const filtered = projects.filter((p) => matchesProject(p, filter));
+  const featured = filtered.filter((p) => p.featured).sort((a, b) => rank(a) - rank(b));
+  const other = filtered.filter((p) => !p.featured);
+
+  useEffect(() => {
+    const restoreForAnchor = () => {
+      if (window.location.hash.startsWith("#project-")) setFilter("all");
+    };
+    window.addEventListener("hashchange", restoreForAnchor);
+    return () => window.removeEventListener("hashchange", restoreForAnchor);
+  }, []);
 
   return (
     <div>
-      {/* Featured Projects */}
-      <div className="mb-12">
-        <div className="flex items-center gap-3 mb-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">
-            Featured
-          </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {featured.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index}
-            />
+      <div className="mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="grid grid-cols-4 sm:inline-grid rounded-[18px] border border-border bg-secondary/65 p-1 gap-1" role="group" aria-label="Filter projects">
+          {projectFilters.map((item) => (
+            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative flex min-h-11 items-center justify-center px-3 sm:px-5 text-xs sm:text-sm font-medium rounded-[13px] transition-colors motion-safe:active:scale-[0.97] ${filter === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
+              {filter === item.id && <motion.span layoutId="work-filter-selection" transition={reduceMotion ? {duration: 0} : {type: "spring", stiffness: 450, damping: 35}} className="absolute inset-0 rounded-[13px] bg-background ring-1 ring-border shadow-sm" />}
+              <span className="relative">{item.label}</span>
+            </button>
           ))}
         </div>
+        <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
       </div>
 
-      {/* Other Projects */}
-      <div>
+      {featured.length > 0 && <div className="mb-12">
         <div className="flex items-center gap-3 mb-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
-            Archive
-          </h2>
-          <div className="flex-1 h-px bg-border/60" />
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">Featured</h2>
+          <div className="flex-1 h-px bg-border" />
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {featured.map((project) => <ProjectCard key={project.title} project={project} />)}
+        </div>
+      </div>}
+      {other.length > 0 && <div>
+        <div className="flex items-center gap-3 mb-6">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">Archive</h2>
+          <div className="flex-1 h-px bg-border" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {other.map((project, index) => (
-            <ProjectCard
-              key={project.title}
-              project={project}
-              index={index + featured.length}
-            />
-          ))}
+          {other.map((project) => <ProjectCard key={project.title} project={project} />)}
         </div>
-      </div>
+      </div>}
+      {filtered.length === 0 && <p className="rounded-2xl p-8 border border-border text-center text-muted-foreground">No matching projects. <button type="button" className="text-primary underline min-h-11" onClick={() => setFilter("all")}>Show all projects</button>.</p>}
     </div>
   );
 }

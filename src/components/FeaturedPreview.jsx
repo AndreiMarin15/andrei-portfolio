@@ -21,8 +21,8 @@ export function FeaturedPreview() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           {selected.map((project, i) => (
-            <article key={project.title} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50">
-              <Link href={`/experience#${projectAnchor(project)}`} className="flex flex-col flex-1 focus-visible:ring-inset">
+            <article key={project.title} className="group flex flex-col overflow-hidden rounded-[22px] border border-border bg-card transition-colors hover:border-primary/50">
+              <Link href={`/experience#${projectAnchor(project)}`} className="flex flex-col flex-1 focus-visible:ring-inset motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.988]">
                 <div className="relative aspect-[16/10] border-b border-border bg-muted overflow-hidden">
                   <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
                 </div>

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, Github, Linkedin, Mail, FileText } from "lucide-react";
 
-import { InterfaceStudy } from "@/components/InterfaceStudy";
 import { FeaturedPreview } from "@/components/FeaturedPreview";
 import { BentoGrid } from "@/components/BentoGrid";
 import { CurrentlySection } from "@/components/CurrentlySection";
@@ -18,23 +17,18 @@ export default function Home() {
   return (
     <>
       <section className="relative isolate px-6 pt-28 pb-12 sm:pt-36 sm:pb-16 lg:px-8">
-        <div className="mx-auto max-w-5xl grid items-center gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,300px)] lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="mx-auto max-w-5xl grid items-center gap-10 md:grid-cols-[1fr_216px] lg:grid-cols-[1fr_248px]">
           <div className="min-w-0">
-            <div className="flex items-center gap-3">
-              <div className="relative size-11 shrink-0 rounded-full ring-1 ring-border overflow-hidden">
-                <Image src={personalInfo.image} alt="Andrei Marin" fill priority sizes="44px" className="object-cover brightness-110" />
-              </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">Andrei Marin</p>
-                <p className="text-xs text-muted-foreground mt-0.5">Software Engineer II · Philippines</p>
-              </div>
-            </div>
+            <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+              <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
+              Andrei Marin <span aria-hidden="true">/</span> Software Engineer II
+            </p>
             <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
-              Frontend craft.<br className="hidden lg:block" /> <span className="text-primary">Native iOS.</span>
+              Building fintech<br className="hidden lg:block" /> and <span className="text-primary">mobile experiences.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              A product-minded software engineer crafting web interfaces with React and Next.js, and native iOS experiences with Swift, SwiftUI and UIKit.
-              At <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary">Starpay</a>, I ship fintech experiences across mobile and full-stack systems. Outside work, I create open-source products like Sliver.
+              A product-minded software engineer working across web and native iOS and Android.
+              At <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary">Starpay</a>, I help build fintech products. Outside work, I create open-source experiences like Sliver.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
@@ -55,7 +49,15 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <InterfaceStudy />
+          <div className="flex md:flex-col items-center md:items-start gap-4 md:gap-5">
+            <div className="relative size-24 sm:size-28 md:w-full md:h-auto md:aspect-square shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
+              <Image src={personalInfo.image} alt="Andrei Marin" fill sizes="(max-width: 767px) 112px, 248px" priority className="object-cover brightness-110" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-foreground">Based in the Philippines</p>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">BS Information Systems<br />De La Salle University</p>
+            </div>
+          </div>
         </div>
       </section>
 

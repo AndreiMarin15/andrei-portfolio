@@ -16,12 +16,12 @@ export const metadata = {
     template: "%s | Andrei Marin",
   },
   description:
-    "Product-minded software engineer specializing in frontend and native iOS experiences, with full-stack and fintech product ownership.",
+    "Product-minded software engineer building web, native mobile, and fintech products. Creator of Sliver for Galaxy Z Flip.",
   metadataBase: new URL("https://andreimar.in"),
   openGraph: {
     title: "Andrei Marin — Software Engineer",
     description:
-      "Frontend and native iOS engineer building products across web, mobile, and fintech.",
+      "Product-minded software engineer working across web, native mobile, and fintech.",
     url: "https://andreimar.in",
     siteName: "Andrei Marin",
     locale: "en_US",
