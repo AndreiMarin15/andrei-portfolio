@@ -11,7 +11,7 @@ import uxsoc from "@/app/assets/images/uxsoc.png";
 import inventorymanagement from "@/app/assets/images/inventory-management.png";
 import dlsuorghub from "@/app/assets/images/dlsu-org-hub.png";
 import planningPoker from "@/app/assets/images/planning-poker.png";
-import step from "@/app/assets/images/step_copy.jpg";
+import step from "@/app/assets/images/step.svg";
 import sliver from "@/app/assets/images/sliver.svg";
 import space from "@/app/assets/images/space.svg";
 
@@ -176,6 +176,8 @@ export const projects = [
   summary: "Built an internal approval workflow platform to replace paper requests with digital, multi-level approvals.",
   role: "Lead / Full-Stack Developer",
   image: step,
+  imageAlt: "STEP request management dashboard recreated with entirely fictional sample data",
+  imageCaption: "Recreated dashboard · Fictional data only",
   technologies: ["Next.js", "Go", "Gin", "PostgreSQL", "TanStack Query", "Zustand", "shadcn/ui", "JWT Auth", "WebSockets"],
   github: null,
   deployment: null,
