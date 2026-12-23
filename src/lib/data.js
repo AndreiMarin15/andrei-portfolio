@@ -34,7 +34,7 @@ export const experiences = [
   {
     company: "Starpay Corp",
     position: "Software Engineer II",
-    date: "May 2025 - Present",
+    date: "June 2025 - Present",
     type: "work",
   },
   {

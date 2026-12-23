@@ -13,8 +13,8 @@
     <path d="M86 123l22-22h41l-22 22h-22l-15 16H65zM83 143h22l15-16h25l-22 22H82z" fill="#f2f6fc"/>
     <text x="163" y="143" font-size="31" font-weight="600" letter-spacing="7">SLIVER</text>
     <text x="82" y="282" font-size="61" font-weight="700" letter-spacing="-2">A launcher</text>
-    <text x="82" y="350" font-size="61" font-weight="700" letter-spacing="-2">inside a</text>
-    <text x="82" y="418" font-size="61" font-weight="700" letter-spacing="-2" fill="#b6d1ed">widget.</text>
+    <text x="82" y="350" font-size="61" font-weight="700" letter-spacing="-2">built for</text>
+    <text x="82" y="418" font-size="61" font-weight="700" letter-spacing="-2" fill="#b6d1ed">the cover.</text>
     <path d="M82 468h372" stroke="#364b60" stroke-width="1"/>
     <text x="82" y="511" font-size="21" fill="#c6d0de">Built for the Galaxy Z Flip.</text>
     <text x="82" y="547" font-size="21" fill="#c6d0de">Open source. Native Android.</text>

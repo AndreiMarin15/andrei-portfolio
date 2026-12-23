@@ -32,8 +32,8 @@ export function FeaturedPreview() {
                     {i === 2 ? "STEP" : project.title}
                     <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary" />
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary ?? project.description}</p>
-                  <p className="mt-4 pt-3 border-t border-border text-xs font-medium text-primary">{project.role}</p>
+                  <p className="mt-2 mb-4 text-sm leading-relaxed text-muted-foreground">{project.summary ?? project.description}</p>
+                  <p className="mt-auto pt-3 border-t border-border text-xs font-medium text-primary">{project.role}</p>
                 </div>
               </Link>
             </article>

@@ -10,6 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const navigation = [
   { name: "About", href: "/" },
   { name: "Work", href: "/experience" },
+  { name: "Hiring", href: "/hiring" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -34,7 +35,7 @@ export function Navbar() {
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary ring-1 ring-primary/20 group-hover:bg-primary/20 group-hover:ring-primary/40 transition-all">
               A
             </span>
-            <span className="text-sm font-semibold text-foreground">
+            <span className="hidden min-[400px]:block text-sm font-semibold text-foreground">
               Andrei Marin
             </span>
           </Link>
@@ -50,7 +51,7 @@ export function Navbar() {
                     href={item.href}
                     aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative inline-flex min-h-11 items-center px-3.5 text-sm font-medium rounded-full transition-colors duration-200",
+                      "relative inline-flex min-h-11 items-center px-2.5 md:px-3.5 text-sm font-medium rounded-full transition-colors duration-200",
                       isActive
                         ? "text-primary"
                         : "text-muted-foreground hover:text-foreground"

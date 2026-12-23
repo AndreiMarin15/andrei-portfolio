@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Download, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Download, Github, Linkedin, Mail, FileText } from "lucide-react";
 
 import { FeaturedPreview } from "@/components/FeaturedPreview";
 import { BentoGrid } from "@/components/BentoGrid";
@@ -38,7 +38,10 @@ export default function Home() {
                 Resume <Download aria-hidden="true" className="size-4 text-muted-foreground" />
               </a>
             </div>
-            <div className="mt-4 flex items-center gap-1">
+            <div className="mt-4 flex flex-wrap items-center gap-1">
+              <Link href="/hiring" className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-primary hover:bg-secondary transition-colors">
+                <FileText aria-hidden="true" className="size-4" /> Hiring brief
+              </Link>
               {links.map(({ label, href, Icon }) => (
                 <a key={label} href={href} aria-label={label} title={label} target={label === "Email" ? undefined : "_blank"} rel="noopener noreferrer" className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-primary transition-colors">
                   <Icon aria-hidden="true" className="size-5" strokeWidth={1.6} />
