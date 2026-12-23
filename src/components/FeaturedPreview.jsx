@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
-import { projects } from "@/lib/data";
+import { projects, projectAnchor } from "@/lib/data";
 
 export function FeaturedPreview() {
   const featured = projects.filter((p) => p.featured).slice(0, 3);
@@ -28,7 +28,7 @@ export function FeaturedPreview() {
             </p>
           </div>
           <Link
-            href="/experience"
+            href="/experience#projects"
             className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-500 transition-colors group"
           >
             View all
@@ -54,11 +54,16 @@ export function FeaturedPreview() {
               transition={{ duration: 0.4, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="group rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-teal-500/30 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300"
             >
+              <Link
+                href={`/experience#${projectAnchor(project)}`}
+                className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                aria-label={`View details for ${project.title}`}
+              >
               {project.image && (
                 <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={project.image}
-                    alt={`Screenshot of ${project.title}`}
+                    alt={project.imageAlt ?? `Screenshot of ${project.title}`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -68,7 +73,7 @@ export function FeaturedPreview() {
               )}
               <div className="p-4">
                 <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors truncate">
+                  <h3 className="text-sm font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
                     {project.title}
                   </h3>
                   <span className="shrink-0 text-[10px] text-muted-foreground font-mono">
@@ -94,7 +99,9 @@ export function FeaturedPreview() {
                     </span>
                   )}
                 </div>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300">Project details <span aria-hidden="true">→</span></span>
               </div>
+              </Link>
             </motion.div>
           ))}
         </div>
@@ -102,7 +109,7 @@ export function FeaturedPreview() {
         {/* Mobile "View all" link */}
         <div className="mt-6 text-center sm:hidden">
           <Link
-            href="/experience"
+            href="/experience#projects"
             className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-600 dark:text-teal-400"
           >
             View all projects

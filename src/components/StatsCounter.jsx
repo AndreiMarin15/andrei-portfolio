@@ -1,8 +1,9 @@
 "use client";
 
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { motion, animate } from "framer-motion";
+import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
+import { projects } from "@/lib/data";
 
 function AnimatedNumber({ value, suffix = "" }) {
   const [displayValue, setDisplayValue] = useState(0);
@@ -29,7 +30,7 @@ function AnimatedNumber({ value, suffix = "" }) {
 
 const stats = [
   { label: "Years of Experience", value: 3, suffix: "+" },
-  { label: "Projects Shipped", value: 13, suffix: "+" },
+  { label: "Projects Shipped", value: projects.length, suffix: "+" },
   { label: "Technologies", value: 20, suffix: "+" },
   { label: "Companies", value: 4, suffix: "" },
 ];

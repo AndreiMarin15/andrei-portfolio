@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">Sliver for Galaxy Z Flip</title>
+  <desc id="desc">An illustrative cover-screen home with a minimalist clock, favorite apps, and an alphabet scrub rail.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#101823"/><stop offset="1" stop-color="#070b12"/></linearGradient>
+    <radialGradient id="glow"><stop stop-color="#496b90" stop-opacity=".5"/><stop offset="1" stop-color="#172c48" stop-opacity="0"/></radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2c3f5b"/><stop offset=".55" stop-color="#c6d8ee"/><stop offset="1" stop-color="#101d2b"/></linearGradient>
+    <clipPath id="screen"><rect x="611" y="96" width="488" height="558" rx="42"/></clipPath>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <ellipse cx="834" cy="347" rx="510" ry="350" fill="url(#glow)"/>
+  <g font-family="Inter,Arial,sans-serif" fill="#f2f6fc">
+    <path d="M86 123l22-22h41l-22 22h-22l-15 16H65zM83 143h22l15-16h25l-22 22H82z" fill="#f2f6fc"/>
+    <text x="163" y="143" font-size="31" font-weight="600" letter-spacing="7">SLIVER</text>
+    <text x="82" y="282" font-size="61" font-weight="700" letter-spacing="-2">A launcher</text>
+    <text x="82" y="350" font-size="61" font-weight="700" letter-spacing="-2">inside a</text>
+    <text x="82" y="418" font-size="61" font-weight="700" letter-spacing="-2" fill="#b6d1ed">widget.</text>
+    <path d="M82 468h372" stroke="#364b60" stroke-width="1"/>
+    <text x="82" y="511" font-size="21" fill="#c6d0de">Built for the Galaxy Z Flip.</text>
+    <text x="82" y="547" font-size="21" fill="#c6d0de">Open source. Native Android.</text>
+    <text x="82" y="627" font-size="15" font-weight="600" letter-spacing="3" fill="#92b4d3">PRODUCT ILLUSTRATION</text>
+  </g>
+  <rect x="595" y="80" width="520" height="590" rx="58" fill="#1c2430" stroke="#8496a9" stroke-width="2"/>
+  <rect x="611" y="96" width="488" height="558" rx="42" fill="#080b10"/>
+  <g clip-path="url(#screen)">
+    <ellipse cx="1108" cy="404" rx="432" ry="281" transform="rotate(-29 1108 404)" fill="#0c1220" stroke="#25344a" stroke-width="14"/>
+    <ellipse cx="1108" cy="404" rx="432" ry="281" transform="rotate(-29 1108 404)" fill="none" stroke="url(#arc)" stroke-width="3.5"/>
+    <path d="M596 386Q715 465 930 600T1150 649" stroke="#38516c" stroke-opacity=".7" stroke-width="2" fill="none"/>
+    <g font-family="Arial,sans-serif" fill="#f5f8ff">
+      <text x="658" y="204" font-size="76" font-weight="700" letter-spacing="-3">10:28</text>
+      <text x="663" y="238" font-size="16" letter-spacing="2" fill="#ced9e6">THU · DEC 24</text>
+      <text x="995" y="238" font-size="16" fill="#ced9e6" text-anchor="end">82%</text>
+      <g fill="none" stroke="#f2f7fe" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M671 291l30-13-7 30-8-11-15-6zm15 6 15-19"/>
+        <path d="M684 338c-9 0-16 6-16 14s7 14 16 14h3l10 5-2-8c4-3 6-6 6-11 0-8-7-14-17-14z"/>
+        <rect x="669" y="401" width="32" height="22" rx="7"/><path d="M681 406l0 12 10-6z"/>
+        <circle cx="685" cy="477" r="17"/><path d="M674 474c8-4 16-4 23 0m-21 6c6-3 12-3 18 0m-16 6c4-2 8-2 12 0"/>
+      </g>
+      <g font-size="17" fill="#cbd5e1"><text x="720" y="297">Messages</text><text x="720" y="357">Chat</text><text x="720" y="418">Video</text><text x="720" y="483">Music</text></g>
+      <g font-size="13" fill="#dce5ee" text-anchor="middle"><text x="1063" y="279">★</text><text x="1063" y="301">A</text><text x="1063" y="323">B</text><text x="1063" y="345">C</text><text x="1063" y="367">D</text><text x="1049" y="389" font-weight="700" fill="#fff">F</text><text x="1063" y="411">G</text><text x="1063" y="433">M</text><text x="1063" y="455">S</text><text x="1063" y="477">T</text><text x="1063" y="499">Y</text></g>
+      <rect x="651" y="570" width="261" height="56" rx="28" fill="#34404c" fill-opacity=".8" stroke="#647487"/>
+      <text x="675" y="593" font-size="15" font-weight="600">Now Bar</text><text x="675" y="613" font-size="13" fill="#c3d0de">At a glance</text>
+    </g>
+    <circle cx="998" cy="612" r="25" fill="#070a0d" stroke="#536172" stroke-width="2"/><circle cx="1059" cy="612" r="25" fill="#070a0d" stroke="#536172" stroke-width="2"/>
+    <circle cx="998" cy="612" r="12" fill="#121b29"/><circle cx="1059" cy="612" r="12" fill="#121b29"/>
+  </g>
+</svg>

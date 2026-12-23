@@ -12,6 +12,7 @@ import inventorymanagement from "@/app/assets/images/inventory-management.png";
 import dlsuorghub from "@/app/assets/images/dlsu-org-hub.png";
 import planningPoker from "@/app/assets/images/planning-poker.png";
 import step from "@/app/assets/images/step_copy.jpg";
+import sliver from "@/app/assets/images/sliver.svg";
 
 export const personalInfo = {
   name: "Andrei Marin",
@@ -98,7 +99,27 @@ export const experiences = [
   },
 ];
 
+// Stable, readable anchors keep project links shareable from the home page.
+export function projectAnchor(project) {
+  return `project-${project.slug ?? project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
 export const projects = [
+  {
+    title: "Sliver",
+    slug: "sliver",
+    description:
+      "An open-source, native Android cover-screen launcher for the Galaxy Z Flip. Designed around one-handed app access with Favorites, A–Z navigation, customizable clocks and themes, while leaving the inner-screen launcher untouched. Built and iterated as a real daily-use product.",
+    role: "Creator · Android Developer & Product Designer",
+    image: sliver,
+    imageAlt: "Sliver product illustration showing the Galaxy Z Flip cover screen, favorites and alphabet navigation",
+    technologies: ["Java", "Android SDK", "App Widgets", "RemoteViews"],
+    github: "https://github.com/AndreiMarin15/Sliver",
+    download: "https://github.com/AndreiMarin15/Sliver/releases",
+    deployment: null,
+    year: "2026",
+    featured: true,
+  },
   {
     title: "Starpay Website (Revamp)",
     description:

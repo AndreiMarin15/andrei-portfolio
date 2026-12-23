@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -15,12 +15,12 @@ const navigation = [
 
 export function Navbar() {
   const pathname = usePathname();
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setIsMobileOpen(false);
-  }, [pathname]);
+  const [menu, setMenu] = useState({ pathname, open: false });
+  const isMobileOpen = menu.pathname === pathname && menu.open;
+  if (menu.pathname !== pathname) {
+    setMenu({ pathname, open: false });
+  }
+  const setIsMobileOpen = (open) => setMenu({ pathname, open });
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -30,7 +30,7 @@ export function Navbar() {
           aria-label="Main navigation"
         >
           {/* Logo */}
-          <Link href="/" className="group flex items-center gap-2 shrink-0">
+          <Link href="/" onClick={() => setIsMobileOpen(false)} className="group flex items-center gap-2 shrink-0">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-500/10 text-xs font-bold text-teal-500 ring-1 ring-teal-500/20 group-hover:bg-teal-500/20 group-hover:ring-teal-500/40 transition-all">
               A
             </span>
@@ -77,8 +77,10 @@ export function Navbar() {
             <ThemeToggle />
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
-              aria-label="Toggle menu"
+              className="flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+              type="button"
+              aria-controls="mobile-navigation"
+              aria-label={isMobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMobileOpen}
             >
               <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -100,6 +102,7 @@ export function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.95 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              id="mobile-navigation"
               className="mt-2 rounded-2xl border border-border/60 bg-background/90 backdrop-blur-xl p-3 shadow-lg sm:hidden"
             >
               <ul className="space-y-1">

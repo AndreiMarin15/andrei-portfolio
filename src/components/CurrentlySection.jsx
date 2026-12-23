@@ -12,8 +12,8 @@ const currently = [
   {
     emoji: "🛠️",
     label: "Building",
-    value: "Internal tools & fintech apps",
-    detail: "Next.js + Go + PostgreSQL",
+    value: "Fintech apps & Sliver",
+    detail: "Web, mobile and open-source Android",
   },
   {
     emoji: "📚",

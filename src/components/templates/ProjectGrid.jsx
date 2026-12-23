@@ -1,102 +1,46 @@
 "use client";
 
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useCallback, useEffect } from "react";
+import { motion, useReducedMotion } from "framer-motion";
+import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
-import { projects } from "@/lib/data";
+import { projects, projectAnchor } from "@/lib/data";
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Download } from "lucide-react";
 
-function ImageLightbox({ image, title, onClose }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-8"
-      onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Full view of ${title}`}
-    >
-      {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
-
-      {/* Image container */}
-      <motion.div
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.9, opacity: 0 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative max-w-5xl w-full max-h-[85vh]"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <Image
-          src={image}
-          alt={`Full view of ${title}`}
-          width={1200}
-          height={800}
-          className="w-full h-auto max-h-[85vh] object-contain rounded-lg"
-        />
-
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute -top-10 right-0 sm:top-3 sm:right-3 p-2 rounded-full bg-black/50 text-white/80 hover:text-white hover:bg-black/70 transition-colors"
-          aria-label="Close image preview"
-        >
-          <svg
-            className="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6 18L18 6M6 6l12 12"
-            />
-          </svg>
-        </button>
-
-        {/* Title */}
-        <p className="absolute bottom-0 inset-x-0 p-3 text-center text-sm text-white/70 bg-gradient-to-t from-black/60 to-transparent rounded-b-lg">
-          {title}
-        </p>
-      </motion.div>
-    </motion.div>
-  );
-}
-
-function ProjectCard({ project, index, onImageClick }) {
+function ProjectCard({ project, index }) {
+  const reduceMotion = useReducedMotion();
   const [isExpanded, setIsExpanded] = useState(false);
   const isLong = project.description.length > 180;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      id={projectAnchor(project)}
+      initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.07, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300"
+      transition={{ duration: reduceMotion ? 0 : 0.25, delay: reduceMotion ? 0 : Math.min(index * 0.035, 0.18), ease: [0.22, 1, 0.36, 1] }}
+      className="group relative flex flex-col scroll-mt-[140px] rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300"
     >
       {/* Image */}
       {project.image && (
-        <div
-          className="relative aspect-video overflow-hidden cursor-pointer"
-          onClick={() => onImageClick(project)}
+        <Dialog>
+        <DialogTrigger asChild>
+        <button
+          type="button"
+          className="relative block w-full aspect-video overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+          aria-label={`Expand ${project.title} image`}
         >
           <Image
             src={project.image}
-            alt={`Screenshot of ${project.title}`}
+            alt={project.imageAlt ?? `Screenshot of ${project.title}`}
             fill
-            className="object-cover transition-all duration-500 group-hover:scale-[1.03] group-hover:brightness-110"
+            className="object-cover transition-all duration-500 motion-safe:group-hover:scale-[1.03] group-hover:brightness-110"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-70" />
 
           {/* Click-to-expand hint */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
             <span className="flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs text-white/90 backdrop-blur-sm ring-1 ring-white/10">
               <svg
                 className="h-3.5 w-3.5"
@@ -114,11 +58,17 @@ function ProjectCard({ project, index, onImageClick }) {
               Expand
             </span>
           </div>
-        </div>
+        </button>
+        </DialogTrigger>
+        <DialogContent className="w-[calc(100%-2rem)] max-w-5xl p-4 sm:p-6 rounded-2xl" aria-describedby={undefined}>
+          <DialogTitle className="pr-8">{project.title}</DialogTitle>
+          <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} className="w-full h-auto max-h-[75vh] object-contain rounded-lg" sizes="(max-width: 1024px) 100vw, 1024px" />
+        </DialogContent>
+        </Dialog>
       )}
 
       {/* Content */}
-      <div className="p-5">
+      <div className="p-5 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-3 mb-2">
           <h3 className="text-base font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
             {project.title}
@@ -138,7 +88,9 @@ function ProjectCard({ project, index, onImageClick }) {
         {isLong && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
-            className="text-xs text-teal-500 hover:text-teal-400 font-medium transition-colors mb-3"
+            type="button"
+            aria-expanded={isExpanded}
+            className="text-xs min-h-10 self-start text-teal-700 dark:text-teal-300 hover:underline font-medium transition-colors mb-2"
           >
             {isExpanded ? "← Show less" : "Read more →"}
           </button>
@@ -163,13 +115,14 @@ function ProjectCard({ project, index, onImageClick }) {
         </div>
 
         {/* Links */}
-        <div className="flex items-center gap-4 pt-3 border-t border-border/40">
+        {(project.github || project.deployment || project.download) && (
+        <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 border-t border-border/40">
           {project.github && (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
               aria-label={`View ${project.title} source code on GitHub`}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -178,12 +131,17 @@ function ProjectCard({ project, index, onImageClick }) {
               Source
             </a>
           )}
+          {project.download && (
+            <a href={project.download} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-teal-700 dark:text-teal-300 hover:underline" aria-label={`View ${project.title} release downloads`}>
+              <Download className="h-4 w-4" aria-hidden="true" /> Releases
+            </a>
+          )}
           {project.deployment && (
             <a
               href={project.deployment}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
               aria-label={`Visit ${project.title} live site`}
             >
               <svg
@@ -203,56 +161,18 @@ function ProjectCard({ project, index, onImageClick }) {
             </a>
           )}
         </div>
+        )}
       </div>
     </motion.article>
   );
 }
 
 export function ProjectGrid() {
-  const [lightboxProject, setLightboxProject] = useState(null);
   const featured = projects.filter((p) => p.featured);
   const other = projects.filter((p) => !p.featured);
 
-  const handleImageClick = useCallback((project) => {
-    setLightboxProject(project);
-  }, []);
-
-  const handleCloseLightbox = useCallback(() => {
-    setLightboxProject(null);
-  }, []);
-
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") {
-        setLightboxProject(null);
-      }
-    };
-
-    if (lightboxProject) {
-      document.addEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "hidden";
-    }
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxProject]);
-
   return (
     <div>
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightboxProject && (
-          <ImageLightbox
-            image={lightboxProject.image}
-            title={lightboxProject.title}
-            onClose={handleCloseLightbox}
-          />
-        )}
-      </AnimatePresence>
-
       {/* Featured Projects */}
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-6">
@@ -267,7 +187,6 @@ export function ProjectGrid() {
               key={project.title}
               project={project}
               index={index}
-              onImageClick={handleImageClick}
             />
           ))}
         </div>
@@ -287,7 +206,6 @@ export function ProjectGrid() {
               key={project.title}
               project={project}
               index={index + featured.length}
-              onImageClick={handleImageClick}
             />
           ))}
         </div>
