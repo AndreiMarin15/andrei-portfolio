@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Download, Github, Linkedin, Mail, FileText } from "lucide-react";
 
 import { FeaturedPreview } from "@/components/FeaturedPreview";
+import { JourneyArtwork } from "@/components/JourneyArtwork";
 import { BentoGrid } from "@/components/BentoGrid";
 import { CurrentlySection } from "@/components/CurrentlySection";
 import { ProcessSection } from "@/components/ProcessSection";
@@ -51,7 +52,7 @@ export default function Home() {
           </div>
           <div className="flex md:flex-col items-center md:items-start gap-4 md:gap-5">
             <div className="relative size-24 sm:size-28 md:w-full md:h-auto md:aspect-square shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
-              <Image src={personalInfo.image} alt="Andrei Marin" fill sizes="(max-width: 767px) 112px, 248px" priority className="object-cover brightness-110" />
+              <Image src={personalInfo.image} alt="Andrei Marin in his DLSU graduation attire" fill sizes="(max-width: 767px) 112px, 248px" priority className="object-cover" />
             </div>
             <div>
               <p className="text-sm font-semibold text-foreground">Based in the Philippines</p>
@@ -65,7 +66,10 @@ export default function Home() {
 
       <section aria-labelledby="about-story" className="border-t border-border px-6 py-14 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] md:gap-12 items-start">
-          <h2 id="about-story" className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>
+          <div>
+            <h2 id="about-story" className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>
+            <JourneyArtwork />
+          </div>
           <div className="space-y-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
             <p>There was a time when I thought studying at De La Salle University was out of reach. I hadn’t passed the entrance exams of the Big Four, but DLSU gave me another chance. I made the most of it, finding my way through Information Systems, student leadership, and my first experiences as a developer. Graduating with Honorable Mention meant a great deal to me because I knew how uncertain the beginning had been.</p>
             <p>I started my professional journey before graduating, and it hasn’t always been a straight path. I’ve had moments of doubt, made mistakes, and learned from people who challenged me and believed in me. At Starpay, what began with web development grew into native mobile, backend engineering, and eventually the opportunity to own products like STEP and SPACE. I’m still surprised by how much can change when you’re willing to learn, even before you feel ready.</p>
