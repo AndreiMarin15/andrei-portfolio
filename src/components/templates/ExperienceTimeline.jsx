@@ -1,62 +1,37 @@
 import { experiences } from "@/lib/data";
 
-const typeConfig = {
-  work: { color: "bg-primary", ring: "ring-primary/20", label: "Work" },
-  education: { color: "bg-blue-500", ring: "ring-blue-500/20", label: "Education" },
-  leadership: { color: "bg-violet-500", ring: "ring-violet-500/20", label: "Leadership" },
-  achievement: { color: "bg-amber-500", ring: "ring-amber-500/20", label: "Achievement" },
-};
+function ExperienceGroup({ title, entries, primary = false }) {
+  return (
+    <section aria-label={title}>
+      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">{title}</h2>
+      <ul className="divide-y divide-border border-y border-border">
+        {entries.map((exp) => (
+          <li key={`${exp.company}-${exp.position}`} className="py-4 sm:py-5">
+            <div className={primary ? "flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4" : "flex flex-col gap-1"}>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-base leading-snug text-foreground">{exp.company}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{exp.position}</p>
+              </div>
+              <span className="shrink-0 text-xs leading-relaxed text-muted-foreground tabular-nums sm:pt-0.5">{exp.date}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export function ExperienceTimeline() {
+  const group = (type) => experiences.filter(exp => exp.type === type);
   return (
-    <div className="max-w-2xl mx-auto">
-      <div className="relative">
-        {/* Animated vertical line */}
-        <div
-          className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-primary/50 via-border to-border origin-top"
-        />
-
-        <ul className="space-y-0">
-          {experiences.map((exp) => (
-            <li
-              key={`${exp.company}-${exp.position}`}
-              className="relative pl-9 py-4 group"
-            >
-              {/* Dot with ring */}
-              <span
-                className={`absolute left-[2px] top-[1.4rem] h-[11px] w-[11px] rounded-full ${typeConfig[exp.type].color} ${typeConfig[exp.type].ring} ring-4 ring-offset-1 ring-offset-background shadow-sm`}
-              />
-
-              <div className="rounded-lg px-4 py-3 -mx-4 hover:bg-secondary/50 transition-colors duration-200">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
-                  <div>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
-                      {exp.company}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-0.5">
-                      {exp.position}
-                    </p>
-                  </div>
-                  <span className="text-xs text-muted-foreground font-mono shrink-0 mt-0.5 sm:mt-0">
-                    {exp.date}
-                  </span>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+    <div className="grid gap-9 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="space-y-8">
+        <ExperienceGroup title="Professional experience" entries={group("work")} primary />
+        <ExperienceGroup title="Education" entries={group("education")} />
       </div>
-
-      {/* Legend */}
-      <div
-        className="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground"
-      >
-        {Object.entries(typeConfig).map(([key, config]) => (
-          <span key={key} className="flex items-center gap-1.5">
-            <span className={`h-2.5 w-2.5 rounded-full ${config.color} shadow-sm`} />
-            {config.label}
-          </span>
-        ))}
+      <div className="space-y-8 lg:border-l lg:border-border lg:pl-10">
+        <ExperienceGroup title="Leadership" entries={group("leadership")} />
+        <ExperienceGroup title="Recognition" entries={group("achievement")} />
       </div>
     </div>
   );

@@ -24,7 +24,7 @@ function ProjectCard({ project }) {
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col scroll-mt-[160px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
+      className="group relative flex flex-col scroll-mt-[100px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
     >
       {/* Image */}
       {project.image && (

@@ -2,7 +2,6 @@ import Image from "next/image";
 import { skills } from "@/lib/data";
 
 const SKILL_ICON_BASE = "https://skillicons.dev/icons?i=";
-
 const categories = [
   { key: "languages", label: "Languages", description: "Core programming languages I work with" },
   { key: "frameworks", label: "Frameworks & Runtime", description: "Tools I use to build and ship products" },
@@ -10,51 +9,35 @@ const categories = [
   { key: "databases", label: "Databases", description: "Data persistence and management" },
   { key: "devTools", label: "Dev Tools", description: "Daily workflow and infrastructure" },
 ];
-
+const displayNames = {
+  javascript: "JavaScript", typescript: "TypeScript", cpp: "C++",
+  nextjs: "Next.js", vuejs: "Vue.js", nodejs: "Node.js", expressjs: "Express.js",
+  npm: "npm", tailwind: "Tailwind CSS", materialui: "Material UI",
+  styledcomponents: "Styled Components", ps: "Photoshop", postgresql: "PostgreSQL",
+  github: "GitHub", gitlab: "GitLab", vscode: "VS Code",
+  androidstudio: "Android Studio", idea: "IntelliJ IDEA",
+};
 function SkillIcon({ name }) {
   return (
-    <div className="group/icon">
-      <div className="flex flex-col items-center gap-2">
-        <div className="rounded-xl bg-card border border-border/60 p-2.5 group-hover/icon:border-primary/40 group-hover/icon:bg-primary/5 group-hover/icon:shadow-md group-hover/icon:shadow-primary/5 group-hover/icon:-translate-y-0.5 transition-all duration-200">
-          <Image
-            src={`${SKILL_ICON_BASE}${name.toLowerCase()}`}
-            alt={name}
-            width={40}
-            height={40}
-            className="h-10 w-10"
-          />
-        </div>
-        <span className="text-[11px] font-medium text-muted-foreground group-hover/icon:text-primary transition-colors capitalize">
-          {name}
-        </span>
-      </div>
-    </div>
+    <li className="flex items-center gap-2 min-w-0 rounded-lg border border-border bg-card px-3 py-2">
+      <Image src={`${SKILL_ICON_BASE}${name.toLowerCase()}`} alt="" width={24} height={24} className="size-6 shrink-0 rounded" />
+      <span className="text-sm font-medium text-foreground break-words min-w-0">{displayNames[name.toLowerCase()] ?? name}</span>
+    </li>
   );
 }
-
 export function SkillsSection() {
   return (
-    <div className="max-w-3xl mx-auto space-y-12">
+    <div className="divide-y divide-border border-y border-border">
       {categories.map((category) => (
-        <div
-          key={category.key}
-        >
-          <div className="mb-5">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
-              {category.label}
-            </h3>
-            <p className="text-xs text-muted-foreground mt-0.5">
-              {category.description}
-            </p>
+        <section key={category.key} className="grid gap-4 py-6 sm:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] sm:gap-8">
+          <div>
+            <h2 className="font-semibold text-base text-foreground">{category.label}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{category.description}</p>
           </div>
-          <div
-            className="flex flex-wrap gap-4"
-          >
-            {skills[category.key].map((skill) => (
-              <SkillIcon key={skill} name={skill} />
-            ))}
-          </div>
-        </div>
+          <ul className="grid grid-cols-2 gap-2 min-w-0 sm:grid-cols-3 lg:grid-cols-4">
+            {skills[category.key].map((skill) => <SkillIcon key={skill} name={skill} />)}
+          </ul>
+        </section>
       ))}
     </div>
   );
