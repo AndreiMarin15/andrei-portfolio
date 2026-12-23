@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { experiences } from "@/lib/data";
 
 const typeConfig = {
-  work: { color: "bg-teal-500", ring: "ring-teal-500/20", label: "Work" },
+  work: { color: "bg-primary", ring: "ring-primary/20", label: "Work" },
   education: { color: "bg-blue-500", ring: "ring-blue-500/20", label: "Education" },
   leadership: { color: "bg-violet-500", ring: "ring-violet-500/20", label: "Leadership" },
   achievement: { color: "bg-amber-500", ring: "ring-amber-500/20", label: "Achievement" },
@@ -19,7 +19,7 @@ export function ExperienceTimeline() {
           initial={{ scaleY: 0 }}
           animate={{ scaleY: 1 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-teal-500/50 via-border to-border origin-top"
+          className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-primary/50 via-border to-border origin-top"
         />
 
         <ul className="space-y-0">
@@ -39,7 +39,7 @@ export function ExperienceTimeline() {
               <div className="rounded-lg px-4 py-3 -mx-4 hover:bg-secondary/50 transition-colors duration-200">
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
                   <div>
-                    <h3 className="text-sm font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+                    <h3 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">
                       {exp.company}
                     </h3>
                     <p className="text-sm text-muted-foreground mt-0.5">

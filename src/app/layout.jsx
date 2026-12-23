@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/toaster";
-import { SpotlightCursor } from "@/components/SpotlightCursor";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 
@@ -13,16 +12,16 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata = {
   title: {
-    default: "Andrei Marin — Fullstack Engineer",
+    default: "Andrei Marin — Software Engineer",
     template: "%s | Andrei Marin",
   },
   description:
-    "Fullstack Engineer specializing in Web and Mobile Development. Building impactful digital experiences with modern technologies.",
+    "Product-minded software engineer building web, native mobile, and fintech products. Creator of Sliver for Galaxy Z Flip.",
   metadataBase: new URL("https://andreimar.in"),
   openGraph: {
-    title: "Andrei Marin — Fullstack Engineer",
+    title: "Andrei Marin — Software Engineer",
     description:
-      "Fullstack Engineer specializing in Web and Mobile Development.",
+      "Product-minded software engineer working across web, native mobile, and fintech.",
     url: "https://andreimar.in",
     siteName: "Andrei Marin",
     locale: "en_US",
@@ -48,7 +47,6 @@ export default function RootLayout({ children }) {
           enableSystem
           disableTransitionOnChange
         >
-          <SpotlightCursor />
           <BackToTop />
           <div className="relative min-h-screen flex flex-col">
             <Navbar />

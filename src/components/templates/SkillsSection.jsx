@@ -33,7 +33,7 @@ function SkillIcon({ name }) {
   return (
     <motion.div variants={itemVariants} className="group/icon">
       <div className="flex flex-col items-center gap-2">
-        <div className="rounded-xl bg-card border border-border/60 p-2.5 group-hover/icon:border-teal-500/40 group-hover/icon:bg-teal-500/5 group-hover/icon:shadow-md group-hover/icon:shadow-teal-500/5 group-hover/icon:-translate-y-0.5 transition-all duration-200">
+        <div className="rounded-xl bg-card border border-border/60 p-2.5 group-hover/icon:border-primary/40 group-hover/icon:bg-primary/5 group-hover/icon:shadow-md group-hover/icon:shadow-primary/5 group-hover/icon:-translate-y-0.5 transition-all duration-200">
           <Image
             src={`${SKILL_ICON_BASE}${name.toLowerCase()}`}
             alt={name}
@@ -42,7 +42,7 @@ function SkillIcon({ name }) {
             className="h-10 w-10"
           />
         </div>
-        <span className="text-[11px] font-medium text-muted-foreground group-hover/icon:text-teal-600 dark:group-hover/icon:text-teal-400 transition-colors capitalize">
+        <span className="text-[11px] font-medium text-muted-foreground group-hover/icon:text-primary transition-colors capitalize">
           {name}
         </span>
       </div>
@@ -61,7 +61,7 @@ export function SkillsSection() {
           transition={{ duration: 0.4, delay: catIndex * 0.1 }}
         >
           <div className="mb-5">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
               {category.label}
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">

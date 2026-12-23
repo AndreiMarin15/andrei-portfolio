@@ -32,15 +32,15 @@ const steps = [
 export function ProcessSection() {
   return (
     <section className="relative px-6 py-20 lg:px-8">
-      <div className="mx-auto max-w-4xl">
+      <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.5 }}
-          className="text-center mb-12"
+          className="mb-8"
         >
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-primary mb-2">
             Process
           </h2>
           <p className="text-2xl font-bold text-foreground sm:text-3xl">
@@ -56,15 +56,15 @@ export function ProcessSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-30px" }}
               transition={{ duration: 0.4, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="relative group rounded-2xl border border-border/40 bg-card/30 backdrop-blur-sm p-5 hover:border-teal-500/30 hover:bg-card/50 transition-all duration-300"
+              className="relative group rounded-2xl border border-border bg-card p-5 hover:border-primary/30 hover:bg-card/50 transition-all duration-300"
             >
               {/* Step number */}
-              <span className="text-[10px] font-bold uppercase tracking-widest text-teal-500/60 mb-3 block">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3 block">
                 Step {step.number}
               </span>
 
               {/* Icon */}
-              <div className="mb-3 inline-flex rounded-lg bg-teal-500/10 p-2 text-teal-600 dark:text-teal-400 group-hover:bg-teal-500/15 transition-colors">
+              <div className="mb-3 inline-flex rounded-lg bg-primary/10 p-2 text-primary group-hover:bg-primary/10 transition-colors">
                 <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" d={step.icon} />
                 </svg>
@@ -74,7 +74,7 @@ export function ProcessSection() {
               <h3 className="text-sm font-semibold text-foreground mb-1.5">
                 {step.title}
               </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {step.description}
               </p>
 

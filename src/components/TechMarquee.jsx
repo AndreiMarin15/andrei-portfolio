@@ -20,7 +20,7 @@ export function TechMarquee() {
         {techStack.map((tech) => (
           <span
             key={tech}
-            className="mx-4 text-sm font-medium text-muted-foreground/60 hover:text-teal-500 transition-colors whitespace-nowrap select-none"
+            className="mx-4 text-sm font-medium text-muted-foreground hover:text-primary transition-colors whitespace-nowrap select-none"
           >
             {tech}
           </span>

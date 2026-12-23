@@ -19,7 +19,7 @@ function ProjectCard({ project, index }) {
       initial={reduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.25, delay: reduceMotion ? 0 : Math.min(index * 0.035, 0.18), ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col scroll-mt-[140px] rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-teal-500/40 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300"
+      className="group relative flex flex-col scroll-mt-[140px] rounded-2xl border border-border bg-card overflow-hidden hover:border-primary/40  transition-all duration-300"
     >
       {/* Image */}
       {project.image && (
@@ -37,7 +37,7 @@ function ProjectCard({ project, index }) {
             className="object-cover transition-all duration-500 motion-safe:group-hover:scale-[1.03] group-hover:brightness-110"
             sizes="(max-width: 768px) 100vw, 50vw"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent opacity-70" />
+
 
           {/* Click-to-expand hint */}
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-200">
@@ -70,13 +70,15 @@ function ProjectCard({ project, index }) {
       {/* Content */}
       <div className="p-5 flex flex-col flex-1">
         <div className="flex items-start justify-between gap-3 mb-2">
-          <h3 className="text-base font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
+          <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
             {project.title}
           </h3>
           <span className="shrink-0 text-[11px] text-muted-foreground font-mono bg-secondary/50 px-2 py-0.5 rounded-full">
             {project.year}
           </span>
         </div>
+
+        <p className="mb-3 text-xs font-medium text-primary">{project.role}</p>
 
         <p
           className={`text-sm text-muted-foreground leading-relaxed mb-1 ${
@@ -90,16 +92,13 @@ function ProjectCard({ project, index }) {
             onClick={() => setIsExpanded(!isExpanded)}
             type="button"
             aria-expanded={isExpanded}
-            className="text-xs min-h-10 self-start text-teal-700 dark:text-teal-300 hover:underline font-medium transition-colors mb-2"
+            className="text-xs min-h-11 self-start text-primary hover:underline font-medium transition-colors mb-2"
           >
             {isExpanded ? "← Show less" : "Read more →"}
           </button>
         )}
         {!isLong && <div className="mb-3" />}
 
-        <p className="text-xs text-teal-600/70 dark:text-teal-400/70 font-medium mb-3">
-          {project.role}
-        </p>
 
         {/* Technologies */}
         <div className="flex flex-wrap gap-1.5 mb-4">
@@ -107,7 +106,7 @@ function ProjectCard({ project, index }) {
             <Badge
               key={tech}
               variant="secondary"
-              className="text-[11px] bg-teal-500/8 text-teal-700 dark:text-teal-300 border border-teal-500/15 hover:bg-teal-500/15 transition-colors"
+              className="text-[11px] bg-primary/10 text-primary border border-primary/20 hover:bg-primary/10 transition-colors"
             >
               {tech}
             </Badge>
@@ -122,7 +121,7 @@ function ProjectCard({ project, index }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
               aria-label={`View ${project.title} source code on GitHub`}
             >
               <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -132,7 +131,7 @@ function ProjectCard({ project, index }) {
             </a>
           )}
           {project.download && (
-            <a href={project.download} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-teal-700 dark:text-teal-300 hover:underline" aria-label={`View ${project.title} release downloads`}>
+            <a href={project.download} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-primary hover:underline" aria-label={`View ${project.title} release downloads`}>
               <Download className="h-4 w-4" aria-hidden="true" /> Releases
             </a>
           )}
@@ -141,7 +140,7 @@ function ProjectCard({ project, index }) {
               href={project.deployment}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-600 dark:hover:text-teal-400 transition-colors"
+              className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
               aria-label={`Visit ${project.title} live site`}
             >
               <svg
@@ -168,7 +167,9 @@ function ProjectCard({ project, index }) {
 }
 
 export function ProjectGrid() {
-  const featured = projects.filter((p) => p.featured);
+  const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)"];
+  const rank = (p) => priority.includes(p.title) ? priority.indexOf(p.title) : priority.length;
+  const featured = projects.filter((p) => p.featured).sort((a, b) => rank(a) - rank(b));
   const other = projects.filter((p) => !p.featured);
 
   return (
@@ -176,10 +177,10 @@ export function ProjectGrid() {
       {/* Featured Projects */}
       <div className="mb-12">
         <div className="flex items-center gap-3 mb-6">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+          <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">
             Featured
           </h2>
-          <div className="flex-1 h-px bg-gradient-to-r from-teal-500/30 to-transparent" />
+          <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {featured.map((project, index) => (

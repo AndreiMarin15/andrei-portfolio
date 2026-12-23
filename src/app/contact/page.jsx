@@ -99,7 +99,7 @@ export default function ContactPage() {
                     type="text"
                     placeholder="Your name"
                     required
-                    className="bg-background/60 border-border/60 focus:border-teal-500/50 focus:ring-teal-500/20"
+                    className="bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
                 </div>
                 <div className="space-y-2">
@@ -112,7 +112,7 @@ export default function ContactPage() {
                     type="email"
                     placeholder="you@example.com"
                     required
-                    className="bg-background/60 border-border/60 focus:border-teal-500/50 focus:ring-teal-500/20"
+                    className="bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -126,7 +126,7 @@ export default function ContactPage() {
                   name="message"
                   placeholder="Tell me about your project or idea..."
                   required
-                  className="min-h-[140px] bg-background/60 border-border/60 focus:border-teal-500/50 focus:ring-teal-500/20 resize-none"
+                  className="min-h-[140px] bg-background border-input focus:border-primary focus:ring-primary/20 resize-none"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 />
@@ -135,7 +135,7 @@ export default function ContactPage() {
               <Button
                 type="submit"
                 disabled={isSending}
-                className="w-full bg-teal-500 hover:bg-teal-600 text-white font-medium shadow-md shadow-teal-500/20 hover:shadow-lg hover:shadow-teal-500/30 transition-all disabled:opacity-50"
+                className="w-full min-h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all disabled:opacity-50"
               >
                 {isSending ? (
                   <span className="flex items-center gap-2">
@@ -176,10 +176,10 @@ export default function ContactPage() {
                 url={social.url}
                 aria-label={social.label}
                 target="_blank"
-                style={{ height: 32, width: 32 }}
+                style={{ height: 44, width: 44 }}
                 bgColor="transparent"
                 fgColor="currentColor"
-                className="text-muted-foreground hover:text-teal-500 dark:hover:text-teal-400 transition-colors"
+                className="text-muted-foreground hover:text-primary transition-colors"
               />
             ))}
           </div>

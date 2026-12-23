@@ -16,7 +16,7 @@ import sliver from "@/app/assets/images/sliver.svg";
 
 export const personalInfo = {
   name: "Andrei Marin",
-  title: "Fullstack Engineer",
+  title: "Product-minded Software Engineer",
   intro:
     "I hold a Bachelor of Science degree in Information Systems from De La Salle University. My passion lies in technology, with a strong focus on mobile and web development. I thrive on creating innovative solutions that drive impactful user experiences.",
   info: "I am currently taking up a Software Engineer II role at Starpay Corp. Feel free to explore my work or connect with me through my social media channels or email—I'd love to collaborate or discuss exciting opportunities!",
@@ -110,6 +110,7 @@ export const projects = [
     slug: "sliver",
     description:
       "An open-source, native Android cover-screen launcher for the Galaxy Z Flip. Designed around one-handed app access with Favorites, A–Z navigation, customizable clocks and themes, while leaving the inner-screen launcher untouched. Built and iterated as a real daily-use product.",
+    summary: "A one-handed Android launcher built for the Galaxy Z Flip cover screen, without replacing the inner launcher.",
     role: "Creator · Android Developer & Product Designer",
     image: sliver,
     imageAlt: "Sliver product illustration showing the Galaxy Z Flip cover screen, favorites and alphabet navigation",
@@ -123,7 +124,7 @@ export const projects = [
   {
     title: "Starpay Website (Revamp)",
     description:
-      "Rebuilt the Starpay corporate website from scratch in Next.js, replacing the legacy WordPress site. The migration significantly reduced hosting and maintenance costs while improving performance and developer experience.",
+      "Rebuilt the Starpay corporate website from scratch in Next.js, replacing the legacy WordPress site. The rebuild replaced the legacy CMS with a maintainable modern web stack, with lower hosting and maintenance overhead.",
     role: "Fullstack Engineer",
     image: newSpWebsite,
     technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
@@ -146,8 +147,9 @@ export const projects = [
   {
     title: "Starpay App",
     description:
-      "Mobile application for Starpay Corp, providing users with a comprehensive platform for financial transactions and account management.",
-    role: "Fullstack Engineer",
+      "Contributed to the native iOS and Android wallet apps, building and refining everyday transaction flows and account experiences across Swift and Kotlin.",
+    summary: "Native iOS and Android wallet development, focused on payments, transactions and everyday account experiences.",
+    role: "Software Engineer II · Mobile",
     image: starpayapp,
     technologies: ["Swift", "Kotlin", "Java", "Instapay"],
     github: null,
@@ -170,6 +172,7 @@ export const projects = [
   {
   title: "STEP (Starpay Ticketing and Endorsement Platform)",
   description: "Internal approval workflow platform used as replacement for paper requests with multi-level approval chains, role-based access, and real-time notifications.",
+  summary: "Built an internal approval workflow platform to replace paper requests with digital, multi-level approvals.",
   role: "Lead / Full-Stack Developer",
   image: step,
   technologies: ["Next.js", "Go", "Gin", "PostgreSQL", "TanStack Query", "Zustand", "shadcn/ui", "JWT Auth", "WebSockets"],

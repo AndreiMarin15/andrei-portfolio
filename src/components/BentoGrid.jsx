@@ -8,7 +8,7 @@ const services = [
     title: "Web Development",
     description: "Full-stack web apps with Next.js, React, and modern backends.",
     icon: "M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418",
-    className: "md:col-span-2",
+    className: "",
   },
   {
     title: "Mobile Apps",
@@ -26,13 +26,13 @@ const services = [
     title: "UI/UX",
     description: "Design systems, responsive layouts, and micro-interactions.",
     icon: "M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42",
-    className: "md:col-span-2",
+    className: "",
   },
 ];
 
 export function BentoGrid() {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-2xl mx-auto">
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
       {services.map((service, i) => (
         <motion.div
           key={service.title}
@@ -41,12 +41,12 @@ export function BentoGrid() {
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.4, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
           className={cn(
-            "group rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm p-5 hover:border-teal-500/30 hover:bg-card/60 transition-all duration-300",
+            "group rounded-2xl border border-border bg-card p-5 hover:border-primary/30 hover:bg-card/60 transition-all duration-300",
             service.className
           )}
         >
           <div className="flex items-start gap-3">
-            <div className="shrink-0 rounded-lg bg-teal-500/10 p-2 text-teal-600 dark:text-teal-400 group-hover:bg-teal-500/15 transition-colors">
+            <div className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary group-hover:bg-primary/10 transition-colors">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d={service.icon} />
               </svg>
@@ -55,7 +55,7 @@ export function BentoGrid() {
               <h3 className="text-sm font-semibold text-foreground">
                 {service.title}
               </h3>
-              <p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+              <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
                 {service.description}
               </p>
             </div>

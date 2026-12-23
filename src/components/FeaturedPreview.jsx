@@ -1,122 +1,43 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { Badge } from "@/components/ui/badge";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, projectAnchor } from "@/lib/data";
 
 export function FeaturedPreview() {
-  const featured = projects.filter((p) => p.featured).slice(0, 3);
+  const selected = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)"]
+    .map((title) => projects.find((project) => project.title === title)).filter(Boolean);
 
   return (
-    <section className="relative px-6 py-20 lg:px-8">
+    <section id="selected-work" className="scroll-mt-24 px-6 pt-6 pb-16 lg:px-8 sm:pb-20">
       <div className="mx-auto max-w-5xl">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.5 }}
-          className="flex items-end justify-between mb-8"
-        >
+        <div className="mb-6 flex flex-wrap gap-4 items-end justify-between border-t border-border pt-8">
           <div>
-            <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2">
-              Recent Work
-            </h2>
-            <p className="text-2xl font-bold text-foreground sm:text-3xl">
-              Featured projects
-            </p>
+            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Selected work</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight sm:text-3xl">What I&apos;ve been building.</h2>
           </div>
-          <Link
-            href="/experience#projects"
-            className="hidden sm:inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-teal-500 transition-colors group"
-          >
-            View all
-            <svg
-              className="h-4 w-4 group-hover:translate-x-0.5 transition-transform"
-              fill="none"
-              viewBox="0 0 24 24"
-              strokeWidth={2}
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
+          <Link href="/experience#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-primary hover:underline underline-offset-4">
+            All projects <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {featured.map((project, i) => (
-            <motion.div
-              key={project.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="group rounded-2xl border border-border/50 bg-card/40 backdrop-blur-sm overflow-hidden hover:border-teal-500/30 hover:shadow-lg hover:shadow-teal-500/5 transition-all duration-300"
-            >
-              <Link
-                href={`/experience#${projectAnchor(project)}`}
-                className="block h-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                aria-label={`View details for ${project.title}`}
-              >
-              {project.image && (
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.imageAlt ?? `Screenshot of ${project.title}`}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent opacity-60" />
-                </div>
-              )}
-              <div className="p-4">
-                <div className="flex items-center justify-between gap-2 mb-2">
-                  <h3 className="text-sm font-semibold text-foreground group-hover:text-teal-600 dark:group-hover:text-teal-400 transition-colors">
-                    {project.title}
-                  </h3>
-                  <span className="shrink-0 text-[10px] text-muted-foreground font-mono">
-                    {project.year}
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-3">
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-1">
-                  {project.technologies.slice(0, 3).map((tech) => (
-                    <Badge
-                      key={tech}
-                      variant="secondary"
-                      className="text-[10px] px-1.5 py-0 bg-teal-500/8 text-teal-700 dark:text-teal-300 border border-teal-500/15"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                  {project.technologies.length > 3 && (
-                    <span className="text-[10px] text-muted-foreground">
-                      +{project.technologies.length - 3}
-                    </span>
-                  )}
-                </div>
-                <span className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-teal-700 dark:text-teal-300">Project details <span aria-hidden="true">→</span></span>
-              </div>
-              </Link>
-            </motion.div>
-          ))}
         </div>
-
-        {/* Mobile "View all" link */}
-        <div className="mt-6 text-center sm:hidden">
-          <Link
-            href="/experience#projects"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-teal-600 dark:text-teal-400"
-          >
-            View all projects
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
-            </svg>
-          </Link>
+        <div className="grid gap-4 md:grid-cols-3">
+          {selected.map((project, i) => (
+            <article key={project.title} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50">
+              <Link href={`/experience#${projectAnchor(project)}`} className="flex flex-col flex-1 focus-visible:ring-inset">
+                <div className="relative aspect-[16/10] border-b border-border bg-muted overflow-hidden">
+                  <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                </div>
+                <div className="flex-1 flex flex-col p-5">
+                  <p className="text-xs font-medium text-muted-foreground">{["Independent product · Open source", "Native mobile · Fintech", "Internal product · Workflow"][i]}</p>
+                  <h3 className="mt-2 font-semibold text-lg tracking-tight flex items-start justify-between gap-2">
+                    {i === 2 ? "STEP" : project.title}
+                    <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary" />
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{project.summary ?? project.description}</p>
+                  <p className="mt-4 pt-3 border-t border-border text-xs font-medium text-primary">{project.role}</p>
+                </div>
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>

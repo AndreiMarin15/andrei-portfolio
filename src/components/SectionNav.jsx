@@ -63,7 +63,7 @@ export function SectionNav() {
               {isActive && (
                 <motion.span
                   layoutId="section-pill"
-                  className="absolute inset-0 rounded-xl bg-teal-500/10 ring-1 ring-teal-500/25 shadow-sm"
+                  className="absolute inset-0 rounded-xl bg-primary/10 ring-1 ring-primary/25 shadow-sm"
                   transition={{ type: "spring", stiffness: 400, damping: 28 }}
                 />
               )}
@@ -71,7 +71,7 @@ export function SectionNav() {
                 className={cn(
                   "relative h-4 w-4",
                   isActive
-                    ? "text-teal-600 dark:text-teal-400"
+                    ? "text-primary"
                     : "text-muted-foreground"
                 )}
                 fill="none"
@@ -85,7 +85,7 @@ export function SectionNav() {
                 className={cn(
                   "relative hidden sm:inline",
                   isActive
-                    ? "text-teal-600 dark:text-teal-400"
+                    ? "text-primary"
                     : "text-muted-foreground hover:text-foreground"
                 )}
               >

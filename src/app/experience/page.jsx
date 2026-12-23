@@ -53,10 +53,10 @@ export default function ExperiencePage() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-3 mb-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">
                 Experience
               </h2>
-              <div className="flex-1 h-px bg-gradient-to-r from-teal-500/30 to-transparent" />
+              <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
             </div>
             <ExperienceTimeline />
           </motion.div>
@@ -71,10 +71,10 @@ export default function ExperiencePage() {
             transition={{ duration: 0.5 }}
           >
             <div className="flex items-center gap-3 mb-8">
-              <h2 className="text-sm font-semibold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">
                 Skills & Tools
               </h2>
-              <div className="flex-1 h-px bg-gradient-to-r from-teal-500/30 to-transparent" />
+              <div className="flex-1 h-px bg-gradient-to-r from-primary/30 to-transparent" />
             </div>
             <SkillsSection />
           </motion.div>

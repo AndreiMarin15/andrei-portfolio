@@ -30,11 +30,11 @@ export function Navbar() {
           aria-label="Main navigation"
         >
           {/* Logo */}
-          <Link href="/" onClick={() => setIsMobileOpen(false)} className="group flex items-center gap-2 shrink-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-500/10 text-xs font-bold text-teal-500 ring-1 ring-teal-500/20 group-hover:bg-teal-500/20 group-hover:ring-teal-500/40 transition-all">
+          <Link href="/" onClick={() => setIsMobileOpen(false)} className="group flex min-h-11 items-center gap-2 shrink-0">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary ring-1 ring-primary/20 group-hover:bg-primary/20 group-hover:ring-primary/40 transition-all">
               A
             </span>
-            <span className="hidden sm:block text-sm font-semibold text-foreground">
+            <span className="text-sm font-semibold text-foreground">
               Andrei Marin
             </span>
           </Link>
@@ -48,17 +48,18 @@ export function Navbar() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "relative px-3.5 py-1.5 text-sm font-medium rounded-full transition-colors duration-200",
+                      "relative inline-flex min-h-11 items-center px-3.5 text-sm font-medium rounded-full transition-colors duration-200",
                       isActive
-                        ? "text-teal-600 dark:text-teal-400"
+                        ? "text-primary"
                         : "text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="nav-pill"
-                        className="absolute inset-0 rounded-full bg-teal-500/10 ring-1 ring-teal-500/20"
+                        className="absolute inset-0 rounded-full bg-primary/10 ring-1 ring-primary/20"
                         transition={{ type: "spring", stiffness: 400, damping: 28 }}
                       />
                     )}
@@ -113,11 +114,12 @@ export function Navbar() {
                     <li key={item.name}>
                       <Link
                         href={item.href}
+                        aria-current={isActive ? "page" : undefined}
                         onClick={() => setIsMobileOpen(false)}
                         className={cn(
-                          "block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
+                          "flex min-h-11 items-center rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
                           isActive
-                            ? "bg-teal-500/10 text-teal-600 dark:text-teal-400"
+                            ? "bg-primary/10 text-primary"
                             : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"
                         )}
                       >

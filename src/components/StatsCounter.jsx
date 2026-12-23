@@ -47,7 +47,7 @@ export function StatsCounter() {
           transition={{ duration: 0.4, delay: i * 0.1 }}
           className="text-center p-4 rounded-2xl border border-border/40 bg-card/30 backdrop-blur-sm"
         >
-          <p className="text-2xl sm:text-3xl font-bold text-teal-600 dark:text-teal-400">
+          <p className="text-2xl sm:text-3xl font-bold text-primary">
             <AnimatedNumber value={stat.value} suffix={stat.suffix} />
           </p>
           <p className="mt-1 text-xs text-muted-foreground">
