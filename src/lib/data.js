@@ -186,9 +186,9 @@ export const projects = [
     title: "SPACE",
     slug: "space",
     description:
-      "Built an internal, company-wide asset and inventory management platform from scratch. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
-    summary: "An internal asset and inventory platform built from scratch, with cross-team notifications, role-based access, and QR asset lookup.",
-    role: "Full-stack Developer · Built from scratch",
+      "Took end-to-end ownership of an internal, company-wide asset and inventory management platform. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
+    summary: "Owned the end-to-end development of an internal asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup.",
+    role: "Lead / Full-Stack Developer",
     image: space,
     imageAlt: "SPACE asset management dashboard recreated with entirely fictional sample data",
     imageCaption: "Recreated dashboard · Fictional data only",

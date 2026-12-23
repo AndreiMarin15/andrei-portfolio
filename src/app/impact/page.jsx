@@ -19,7 +19,7 @@ const evidence = [
     detail: "Turn ambiguous operational requirements into a working system, ship it, and support it in production.",
     examples: [
       { title: "STEP", project: "STEP (Starpay Ticketing and Endorsement Platform)", contribution: "Internal ticketing and multi-level approvals platform; lead/full-stack developer." },
-      { title: "SPACE", project: "SPACE", contribution: "Built a second internal platform from scratch: company-wide asset lifecycle management, access roles, and asset lookup." },
+      { title: "SPACE", project: "SPACE", contribution: "End-to-end ownership of a second internal platform: company-wide asset lifecycle management, access roles, and asset lookup." },
       { title: "Sliver", project: "Sliver", contribution: "Independent open-source Android launcher; creator and developer." },
     ],
   },
@@ -56,6 +56,7 @@ const skillGroups = [
   ["Product & web", "TypeScript, React, Next.js, Vue, Tailwind CSS"],
   ["Backend & data", "Go, Java, Python, Node.js, REST, WebSockets, PostgreSQL, MySQL"],
   ["Delivery", "AWS, Vercel, Git, CI/CD, system design, code review"],
+  ["AI & developer productivity", "AI-assisted software engineering, agentic coding workflows, prompt and context engineering, AI-assisted code review and testing"],
 ];
 
 function projectLink(name) {
