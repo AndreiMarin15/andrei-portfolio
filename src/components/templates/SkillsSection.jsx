@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { skills } from "@/lib/data";
 
 const SKILL_ICON_BASE = "https://skillicons.dev/icons?i=";
@@ -14,24 +11,9 @@ const categories = [
   { key: "devTools", label: "Dev Tools", description: "Daily workflow and infrastructure" },
 ];
 
-const containerVariants = {
-  hidden: {},
-  visible: { transition: { staggerChildren: 0.02 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12, scale: 0.9 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.3, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
 function SkillIcon({ name }) {
   return (
-    <motion.div variants={itemVariants} className="group/icon">
+    <div className="group/icon">
       <div className="flex flex-col items-center gap-2">
         <div className="rounded-xl bg-card border border-border/60 p-2.5 group-hover/icon:border-primary/40 group-hover/icon:bg-primary/5 group-hover/icon:shadow-md group-hover/icon:shadow-primary/5 group-hover/icon:-translate-y-0.5 transition-all duration-200">
           <Image
@@ -46,19 +28,16 @@ function SkillIcon({ name }) {
           {name}
         </span>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 export function SkillsSection() {
   return (
     <div className="max-w-3xl mx-auto space-y-12">
-      {categories.map((category, catIndex) => (
-        <motion.div
+      {categories.map((category) => (
+        <div
           key={category.key}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: catIndex * 0.1 }}
         >
           <div className="mb-5">
             <h3 className="text-sm font-semibold uppercase tracking-wider text-primary">
@@ -68,17 +47,14 @@ export function SkillsSection() {
               {category.description}
             </p>
           </div>
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
+          <div
             className="flex flex-wrap gap-4"
           >
             {skills[category.key].map((skill) => (
               <SkillIcon key={skill} name={skill} />
             ))}
-          </motion.div>
-        </motion.div>
+          </div>
+        </div>
       ))}
     </div>
   );

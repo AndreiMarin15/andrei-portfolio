@@ -48,7 +48,7 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <BackToTop />
-          <div className="relative min-h-screen flex flex-col">
+          <div className="relative min-h-screen flex flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom))] sm:pb-0">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

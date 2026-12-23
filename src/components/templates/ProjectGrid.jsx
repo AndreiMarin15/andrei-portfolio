@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { ProjectImage } from "@/components/ProjectImage";
+import { ProjectDetailsDialog } from "@/components/ProjectDetailsDialog";
 import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -23,7 +24,7 @@ function ProjectCard({ project }) {
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col scroll-mt-[140px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
+      className="group relative flex flex-col scroll-mt-[155px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
     >
       {/* Image */}
       {project.image && (
@@ -35,17 +36,15 @@ function ProjectCard({ project }) {
           aria-label={`Expand ${project.title} image`}
         >
           {project.imagePresentation === "phone" ? <PhoneMockup project={project} /> : (
-            <Image
-              src={project.image}
-              alt={project.imageAlt ?? `Screenshot of ${project.title}`}
-              fill
-              className="object-cover transition-all duration-500 motion-safe:group-hover:scale-[1.03] group-hover:brightness-110"
+            <ProjectImage
+              project={project}
+              className="object-cover motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:scale-[1.02]"
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           )}
 
 
-          <span className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-transform motion-safe:group-hover:scale-105">
+          <span className="absolute right-3 top-3 flex size-11 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-transform motion-safe:group-hover:scale-105">
             <Maximize2 className="size-4" aria-hidden="true" />
           </span>
         </button>
@@ -60,7 +59,7 @@ function ProjectCard({ project }) {
               <>
                 {!previewLoaded && !previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="status">Loading preview…</div>}
                 {previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="alert">Preview unavailable. Close and try again.</div>}
-                <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill loading="eager" onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} className={`object-contain transition-opacity duration-200 ${previewLoaded ? "opacity-100" : "opacity-0"}`} sizes="(max-width: 1024px) 100vw, 1024px" />
+                <ProjectImage project={project} loading="eager" onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} className={`object-contain transition-opacity duration-200 ${previewLoaded ? "opacity-100" : "opacity-0"}`} sizes="(max-width: 1024px) 100vw, 1024px" />
               </>
             )}
           </div>
@@ -90,7 +89,7 @@ function ProjectCard({ project }) {
         >
           {project.description}
         </p>
-        {isLong && (
+        {isLong && !project.featured && (
           <button
             onClick={() => setIsExpanded(!isExpanded)}
             type="button"
@@ -101,7 +100,7 @@ function ProjectCard({ project }) {
             {isExpanded ? "← Show less" : "Read more →"}
           </button>
         )}
-        {!isLong && <div className="mb-3" />}
+        {project.featured ? <ProjectDetailsDialog project={project} /> : !isLong && <div className="mb-3" />}
 
 
         {/* Technologies */}
@@ -189,7 +188,6 @@ function matchesProject(project, filter) {
 
 export function ProjectGrid() {
   const [filter, setFilter] = useState("all");
-  const reduceMotion = useReducedMotion();
   const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"];
   const rank = (p) => priority.includes(p.title) ? priority.indexOf(p.title) : priority.length;
   const filtered = projects.filter((p) => matchesProject(p, filter));
@@ -206,24 +204,23 @@ export function ProjectGrid() {
 
   return (
     <div>
-      <div className="mb-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div className="grid grid-cols-4 sm:inline-grid rounded-[18px] border border-border bg-secondary/65 p-1 gap-1" role="group" aria-label="Filter projects">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-1">
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter projects">
           {projectFilters.map((item) => (
-            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative flex min-h-11 items-center justify-center px-3 sm:px-5 text-xs sm:text-sm font-medium rounded-[13px] transition-colors motion-safe:active:scale-[0.97] ${filter === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}>
-              {filter === item.id && <motion.span layoutId="work-filter-selection" transition={reduceMotion ? {duration: 0} : {type: "spring", stiffness: 450, damping: 35}} className="absolute inset-0 rounded-[13px] bg-background ring-1 ring-border shadow-sm" />}
-              <span className="relative">{item.label}</span>
+            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative inline-flex min-h-11 items-center justify-center px-3 sm:px-4 text-sm font-medium rounded-full transition-colors motion-safe:active:scale-[0.97] ${filter === item.id ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/25" : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"}`}>
+              {item.label}
             </button>
           ))}
         </div>
         <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
       </div>
 
-      {featured.length > 0 && <div className="mb-12">
+      {featured.length > 0 && <div className="mb-10 sm:mb-12">
         <div className="flex items-center gap-3 mb-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">Featured</h2>
           <div className="flex-1 h-px bg-border" />
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {featured.map((project) => <ProjectCard key={project.title} project={project} />)}
         </div>
       </div>}

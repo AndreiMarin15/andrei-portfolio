@@ -53,7 +53,7 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; }
   body { @apply bg-background text-foreground antialiased; overflow-x: clip; }
-  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+  :focus-visible { scroll-margin-top: 160px; outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
   ::selection { background: hsl(var(--primary) / 0.22); }
 }
 
@@ -78,4 +78,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Fixed mobile navigation occupies the bottom safe area. */
+@media (max-width: 639px) {
+  html { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
 }

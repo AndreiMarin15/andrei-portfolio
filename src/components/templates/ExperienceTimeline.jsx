@@ -1,6 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { experiences } from "@/lib/data";
 
 const typeConfig = {
@@ -15,20 +12,14 @@ export function ExperienceTimeline() {
     <div className="max-w-2xl mx-auto">
       <div className="relative">
         {/* Animated vertical line */}
-        <motion.div
-          initial={{ scaleY: 0 }}
-          animate={{ scaleY: 1 }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <div
           className="absolute left-[7px] top-3 bottom-3 w-px bg-gradient-to-b from-primary/50 via-border to-border origin-top"
         />
 
         <ul className="space-y-0">
-          {experiences.map((exp, index) => (
-            <motion.li
+          {experiences.map((exp) => (
+            <li
               key={`${exp.company}-${exp.position}`}
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.4, delay: index * 0.06, ease: [0.22, 1, 0.36, 1] }}
               className="relative pl-9 py-4 group"
             >
               {/* Dot with ring */}
@@ -51,16 +42,13 @@ export function ExperienceTimeline() {
                   </span>
                 </div>
               </div>
-            </motion.li>
+            </li>
           ))}
         </ul>
       </div>
 
       {/* Legend */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.7, duration: 0.4 }}
+      <div
         className="mt-10 flex flex-wrap items-center justify-center gap-4 text-xs text-muted-foreground"
       >
         {Object.entries(typeConfig).map(([key, config]) => (
@@ -69,7 +57,7 @@ export function ExperienceTimeline() {
             {config.label}
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }

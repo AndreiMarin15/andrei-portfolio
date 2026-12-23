@@ -13,6 +13,7 @@ import dlsuorghub from "@/app/assets/images/dlsu-org-hub.png";
 import planningPoker from "@/app/assets/images/planning-poker.png";
 import step from "@/app/assets/images/step.svg";
 import sliver from "@/app/assets/images/sliver.svg";
+import sliverLight from "@/app/assets/images/sliver-light.svg";
 import space from "@/app/assets/images/space.svg";
 
 export const personalInfo = {
@@ -114,6 +115,7 @@ export const projects = [
     summary: "A one-handed Android launcher built for the Galaxy Z Flip cover screen, without replacing the inner launcher.",
     role: "Creator · Android Developer & Product Designer",
     image: sliver,
+    lightImage: sliverLight,
     imageAlt: "Sliver product illustration showing the Galaxy Z Flip cover screen, favorites and alphabet navigation",
     technologies: ["Java", "Android SDK", "App Widgets", "RemoteViews"],
     github: "https://github.com/AndreiMarin15/Sliver",

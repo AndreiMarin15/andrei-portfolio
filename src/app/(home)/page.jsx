@@ -17,25 +17,25 @@ export default function Home() {
   ];
   return (
     <>
-      <section className="relative isolate px-6 pt-28 pb-12 sm:pt-36 sm:pb-16 lg:px-8">
-        <div className="mx-auto max-w-5xl grid items-center gap-10 md:grid-cols-[1fr_216px] lg:grid-cols-[1fr_248px]">
+      <section className="relative isolate px-5 pt-24 pb-8 sm:px-6 md:pt-36 md:pb-16 lg:px-8">
+        <div className="mx-auto max-w-5xl grid items-center gap-6 md:gap-10 md:grid-cols-[1fr_216px] lg:grid-cols-[1fr_248px]">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
               <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
               Andrei Marin <span aria-hidden="true">/</span> Software Engineer II
             </p>
-            <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
+            <h1 className="mt-4 md:mt-5 text-[clamp(2rem,8vw,2.5rem)] font-semibold tracking-[-0.045em] leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
               Curious by nature.<br className="hidden lg:block" /> <span className="text-primary">Builder by choice.</span>
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mt-4 md:mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               A product-minded software engineer working across web and native iOS and Android.
               At <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary">Starpay</a>, I help build fintech products. Outside work, I explore everyday problems and turn ideas into open-source tools like Sliver.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
+            <div className="mt-6 md:mt-7 flex flex-wrap items-center gap-2 md:gap-3">
+              <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-4 md:px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
                 Explore my work <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
-              <a href="/assets/files/Andrei_Marin_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
+              <a href="/assets/files/Andrei_Marin_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-card px-4 md:px-5 py-3 text-sm font-medium text-foreground hover:bg-secondary transition-colors">
                 Resume <Download aria-hidden="true" className="size-4 text-muted-foreground" />
               </a>
             </div>
@@ -50,8 +50,8 @@ export default function Home() {
               ))}
             </div>
           </div>
-          <div className="flex md:flex-col items-center md:items-start gap-4 md:gap-5">
-            <div className="relative size-24 sm:size-28 md:w-full md:h-auto md:aspect-square shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="order-first md:order-none flex md:flex-col items-center md:items-start gap-4 md:gap-5">
+            <div className="relative size-20 sm:size-28 md:w-full md:h-auto md:aspect-square shrink-0 overflow-hidden rounded-2xl border border-border bg-card">
               <Image src={personalInfo.image} alt="Andrei Marin in his DLSU graduation attire" fill sizes="(max-width: 767px) 112px, 248px" priority className="object-cover" />
             </div>
             <div>
@@ -64,7 +64,7 @@ export default function Home() {
 
       <FeaturedPreview />
 
-      <section aria-labelledby="about-story" className="border-t border-border px-6 py-14 sm:py-16 lg:px-8">
+      <section aria-labelledby="about-story" className="border-t border-border px-5 py-10 sm:px-6 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] md:gap-12 items-start">
           <div>
             <h2 id="about-story" className="scroll-mt-28 text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>

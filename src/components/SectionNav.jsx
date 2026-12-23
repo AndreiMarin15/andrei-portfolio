@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const sections = [
@@ -15,28 +15,28 @@ export function SectionNav() {
   const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting);
-        if (visible.length > 0) {
-          // Pick the one closest to the top
-          const closest = visible.reduce((prev, curr) =>
-            Math.abs(curr.boundingClientRect.top) < Math.abs(prev.boundingClientRect.top)
-              ? curr
-              : prev
-          );
-          setActiveSection(closest.target.id);
-        }
-      },
-      { rootMargin: "-20% 0px -60% 0px", threshold: 0 }
-    );
-
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      const marker = 170;
+      if (window.scrollY > 0 && document.documentElement.scrollHeight - window.innerHeight - window.scrollY < 4) {
+        setActiveSection("skills");
+        return;
+      }
+      const section = [...sections].reverse().find(({id}) => document.getElementById(id)?.getBoundingClientRect().top <= marker);
+      setActiveSection(section?.id ?? "projects");
+    };
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, {passive: true});
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
   }, []);
 
   const handleClick = (id) => {
@@ -48,9 +48,9 @@ export function SectionNav() {
   };
 
   return (
-    <div className="sticky top-[60px] z-40 flex justify-center py-3 px-4 -mx-4 sm:top-[68px]">
+    <div className="sticky top-[76px] z-30 mb-4 bg-background/95 backdrop-blur-xl border-b border-border sm:top-[84px]">
       <nav
-        className="inline-flex items-center gap-1 rounded-[20px] border border-border/70 bg-background/85 backdrop-blur-xl p-1 shadow-sm"
+        className="grid grid-cols-3 sm:flex sm:gap-5 items-center"
         aria-label="Section navigation"
       >
         {sections.map((section) => {
@@ -61,15 +61,8 @@ export function SectionNav() {
               key={section.id}
               onClick={() => handleClick(section.id)}
               aria-current={isActive ? "location" : undefined}
-              className="relative flex min-h-11 items-center gap-1.5 px-3 sm:px-4 text-xs sm:text-sm font-medium rounded-2xl transition-colors duration-200 motion-safe:active:scale-[0.97]"
+              className={cn("relative flex min-h-12 items-center justify-center gap-2 px-2 sm:px-3 text-sm font-medium border-b-2 transition-colors duration-150 motion-safe:active:scale-[0.98]", isActive ? "border-primary text-primary" : "border-transparent text-muted-foreground hover:text-foreground hover:bg-secondary/50")}
             >
-              {isActive && (
-                <motion.span
-                  layoutId="section-pill"
-                  className="absolute inset-0 rounded-2xl bg-secondary ring-1 ring-border"
-                  transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                />
-              )}
               <svg
                 className={cn(
                   "relative hidden sm:block h-4 w-4",

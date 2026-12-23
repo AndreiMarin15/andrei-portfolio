@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import { SocialIcon } from "react-social-icons";
 
@@ -12,15 +11,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
 import { GradientBackground } from "@/components/GradientBackground";
 import { personalInfo } from "@/lib/data";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
 
 export default function ContactPage() {
   const formRef = useRef(null);
@@ -59,16 +49,12 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="relative isolate min-h-screen flex items-center justify-center px-6 pt-28 pb-20 lg:px-8">
+    <section className="relative isolate min-h-screen flex items-center justify-center px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
       <GradientBackground />
 
       <div className="w-full max-w-xl">
         {/* Header */}
-        <motion.div
-          custom={0.1}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+        <div
           className="text-center mb-10"
         >
           <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
@@ -78,15 +64,12 @@ export default function ContactPage() {
             Have a project, idea, or opportunity? Drop me a message and I&apos;ll
             get back to you within 24 hours.
           </p>
-        </motion.div>
+        </div>
 
         {/* Form Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        <div
         >
-          <div className="rounded-2xl border border-border/60 bg-card/50 backdrop-blur-xl p-7 sm:p-8 shadow-sm">
+          <div className="rounded-2xl border border-border/60 bg-card/50 backdrop-blur-xl p-5 sm:p-8 shadow-sm">
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
@@ -99,7 +82,7 @@ export default function ContactPage() {
                     type="text"
                     placeholder="Your name"
                     required
-                    className="bg-background border-input focus:border-primary focus:ring-primary/20"
+                    className="min-h-11 text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
                 </div>
                 <div className="space-y-2">
@@ -112,7 +95,7 @@ export default function ContactPage() {
                     type="email"
                     placeholder="you@example.com"
                     required
-                    className="bg-background border-input focus:border-primary focus:ring-primary/20"
+                    className="min-h-11 text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
                 </div>
               </div>
@@ -126,7 +109,7 @@ export default function ContactPage() {
                   name="message"
                   placeholder="Tell me about your project or idea..."
                   required
-                  className="min-h-[140px] bg-background border-input focus:border-primary focus:ring-primary/20 resize-none"
+                  className="min-h-[140px] text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20 resize-none"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 />
@@ -156,14 +139,10 @@ export default function ContactPage() {
               </Button>
             </form>
           </div>
-        </motion.div>
+        </div>
 
         {/* Alternative contact */}
-        <motion.div
-          custom={0.5}
-          initial="hidden"
-          animate="visible"
-          variants={fadeUp}
+        <div
           className="mt-8 text-center"
         >
           <p className="text-sm text-muted-foreground mb-3">
@@ -183,7 +162,7 @@ export default function ContactPage() {
               />
             ))}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
