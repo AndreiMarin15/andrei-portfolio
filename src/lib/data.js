@@ -176,8 +176,8 @@ export const projects = [
   },
   {
   title: "STEP (Starpay Ticketing and Endorsement Platform)",
-  description: "Internal approval workflow platform used as replacement for paper requests with multi-level approval chains, role-based access, and real-time notifications.",
-  summary: "Built an internal approval workflow platform to replace paper requests with digital, multi-level approvals.",
+  description: "Enterprise approval workflow platform replacing paper requests with multi-level approval chains, role-based access, and real-time notifications.",
+  summary: "Built an enterprise approval workflow platform to replace paper requests with digital, multi-level approvals.",
   role: "Lead / Full-Stack Developer",
   image: step,
   imageAlt: "STEP request management dashboard recreated with entirely fictional sample data",
@@ -192,8 +192,8 @@ export const projects = [
     title: "SPACE",
     slug: "space",
     description:
-      "Took end-to-end ownership of an internal, company-wide asset and inventory management platform. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
-    summary: "Owned the end-to-end development of an internal asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup.",
+      "Took end-to-end ownership of a company-wide asset and inventory management platform. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
+    summary: "Owned the end-to-end development of an enterprise asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup.",
     role: "Lead / Full-Stack Developer",
     image: space,
     imageAlt: "SPACE asset management dashboard recreated with entirely fictional sample data",

@@ -24,7 +24,7 @@ function ProjectCard({ project }) {
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: reduceMotion ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col scroll-mt-[155px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
+      className="group relative flex flex-col scroll-mt-[160px] rounded-[22px] border border-border bg-card overflow-hidden hover:border-primary/40 transition-colors duration-200"
     >
       {/* Image */}
       {project.image && (
@@ -173,15 +173,15 @@ const projectFilters = [
   { id: "all", label: "All" },
   { id: "mobile", label: "Mobile" },
   { id: "web", label: "Web" },
-  { id: "internal", label: "Internal" },
+  { id: "enterprise", label: "Enterprise" },
 ];
 
 const mobileProjects = new Set(["Sliver", "Starpay App", "DLSU Study Bud"]);
-const internalProjects = new Set(["STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]);
+const enterpriseProjects = new Set(["STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]);
 
 function matchesProject(project, filter) {
   if (filter === "mobile") return mobileProjects.has(project.title);
-  if (filter === "internal") return internalProjects.has(project.title);
+  if (filter === "enterprise") return enterpriseProjects.has(project.title);
   if (filter === "web") return !mobileProjects.has(project.title);
   return true;
 }
@@ -204,10 +204,10 @@ export function ProjectGrid() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-1">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-1">
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter projects">
           {projectFilters.map((item) => (
-            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative inline-flex min-h-11 items-center justify-center px-3 sm:px-4 text-sm font-medium rounded-full transition-colors motion-safe:active:scale-[0.97] ${filter === item.id ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/25" : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"}`}>
+            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative inline-flex min-h-11 items-center justify-center px-2.5 sm:px-4 text-sm font-medium rounded-full transition-colors motion-safe:active:scale-[0.97] ${filter === item.id ? "bg-primary/10 text-primary ring-1 ring-inset ring-primary/25" : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground"}`}>
               {item.label}
             </button>
           ))}

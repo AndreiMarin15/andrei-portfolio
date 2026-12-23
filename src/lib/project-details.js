@@ -14,16 +14,16 @@ export const projectDetails = {
     outcome: "Contributions to the production Starpay wallet across iOS and Android, as part of the mobile engineering team.",
   },
   "STEP (Starpay Ticketing and Endorsement Platform)": {
-    problem: "Internal paper-based requests needed a digital workflow that makes approvals and request status easier to track.",
-    contribution: "I took end-to-end ownership of the internal platform, implementing multi-level approvals, ticket management, role-based access, notifications and request status and SLA views.",
+    problem: "Company-wide paper-based requests needed a digital workflow that makes approvals and request status easier to track.",
+    contribution: "I took end-to-end ownership of the enterprise platform, implementing multi-level approvals, ticket management, role-based access, notifications and request status and SLA views.",
     technical: "Next.js and shadcn/ui for the web experience; Go, Gin and PostgreSQL for the backend; JWT authentication and WebSockets for access and real-time updates.",
-    outcome: "An internal platform that replaces paper requests with a digital approval workflow. The portfolio preview is recreated with fictional data.",
+    outcome: "An enterprise platform that replaces paper requests with a digital approval workflow. The portfolio preview is recreated with fictional data.",
   },
   SPACE: {
     problem: "Asset information spans multiple teams and categories, with IT and Finance responsible for different details.",
     contribution: "I took end-to-end ownership of SPACE, covering hardware, software and other assets, with role-based access, activity tracking and an asset dashboard.",
     technical: "New asset registrations notify relevant teams to complete their respective information; generated QR codes let employees look up asset details.",
-    outcome: "A company-wide internal asset and inventory platform with coordinated information collection and employee asset lookup. The preview uses fictional data.",
+    outcome: "A company-wide asset and inventory platform with coordinated information collection and employee asset lookup. The preview uses fictional data.",
   },
   "Starpay Website (Revamp)": {
     problem: "The corporate website relied on a legacy WordPress implementation.",

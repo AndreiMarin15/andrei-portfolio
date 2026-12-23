@@ -14,15 +14,15 @@ export default function ExperiencePage() {
           <p className="mt-2 text-muted-foreground">Projects, experience, and the tools I use daily.</p>
         </div>
         <SectionNav />
-        <div id="projects" className="scroll-mt-[145px] mb-16 sm:mb-24"><ProjectGrid /></div>
-        <section id="experience" className="scroll-mt-[145px] mb-16 sm:mb-24">
+        <div id="projects" className="scroll-mt-[160px] mb-16 sm:mb-24"><ProjectGrid /></div>
+        <section id="experience" className="scroll-mt-[160px] mb-16 sm:mb-24">
           <div className="flex items-center gap-3 mb-8">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">Experience</h2>
             <div className="flex-1 h-px bg-border" />
           </div>
           <ExperienceTimeline />
         </section>
-        <section id="skills" className="scroll-mt-[145px]">
+        <section id="skills" className="scroll-mt-[160px]">
           <div className="flex items-center gap-3 mb-8">
             <h2 className="text-sm font-semibold uppercase tracking-wider text-primary">Skills &amp; Tools</h2>
             <div className="flex-1 h-px bg-border" />

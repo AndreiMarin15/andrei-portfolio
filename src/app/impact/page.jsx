@@ -18,8 +18,8 @@ const evidence = [
     title: "Own a product end to end",
     detail: "Turn ambiguous operational requirements into a working system, ship it, and support it in production.",
     examples: [
-      { title: "STEP", project: "STEP (Starpay Ticketing and Endorsement Platform)", contribution: "Internal ticketing and multi-level approvals platform; lead/full-stack developer." },
-      { title: "SPACE", project: "SPACE", contribution: "End-to-end ownership of a second internal platform: company-wide asset lifecycle management, access roles, and asset lookup." },
+      { title: "STEP", project: "STEP (Starpay Ticketing and Endorsement Platform)", contribution: "Enterprise ticketing and multi-level approvals platform; lead/full-stack developer." },
+      { title: "SPACE", project: "SPACE", contribution: "End-to-end ownership of a second enterprise platform: company-wide asset lifecycle management, access roles, and asset lookup." },
       { title: "Sliver", project: "Sliver", contribution: "Independent open-source Android launcher; creator and developer." },
     ],
   },

@@ -4,7 +4,7 @@ import { UserRound, BriefcaseBusiness, TrendingUp, Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navigation = [
@@ -14,81 +14,47 @@ const navigation = [
   { name: "Contact", href: "/contact", Icon: Mail },
 ];
 
-export function Navbar() {
-  const pathname = usePathname();
+function NavLink({ item, active, mobile, reduceMotion }) {
+  const {name, href, Icon} = item;
   return (
-    <>
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto max-w-5xl px-3 sm:px-6 pt-3 sm:pt-4 lg:px-8">
-        <nav
-          className="flex items-center justify-between rounded-2xl border border-border/60 bg-background/70 backdrop-blur-xl px-3 sm:px-5 py-2 sm:py-2.5 shadow-sm min-w-0"
-          aria-label="Main navigation"
-        >
-          {/* Logo */}
-          <Link href="/" className="group flex min-h-11 items-center gap-2 shrink-0">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary ring-1 ring-primary/20 group-hover:bg-primary/20 group-hover:ring-primary/40 transition-all">
-              A
-            </span>
-            <span className="block text-sm font-semibold text-foreground">
-              Andrei Marin
-            </span>
-          </Link>
-
-          {/* Desktop nav */}
-          <ul className="hidden sm:flex items-center gap-x-1">
-            {navigation.map((item) => {
-              const isActive = pathname === item.href;
-
-              return (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive ? "page" : undefined}
-                    className={cn(
-                      "relative inline-flex min-h-11 items-center px-2.5 md:px-3.5 text-sm font-medium rounded-full transition-colors duration-200",
-                      isActive
-                        ? "text-primary"
-                        : "text-muted-foreground hover:text-foreground"
-                    )}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="nav-pill"
-                        className="absolute inset-0 rounded-full bg-primary/10 ring-1 ring-primary/20"
-                        transition={{ type: "spring", stiffness: 400, damping: 28 }}
-                      />
-                    )}
-                    <span className="relative">{item.name}</span>
-                  </Link>
-                </li>
-              );
-            })}
-            <li className="ml-2 pl-2 border-l border-border/60">
-              <ThemeToggle />
-            </li>
-          </ul>
-
-          <div className="flex sm:hidden items-center shrink-0">
-            <ThemeToggle />
-          </div>
-        </nav>
-      </div>
-    </header>
-    <nav aria-label="Mobile navigation" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-xl sm:hidden">
-      <ul className="grid grid-cols-4 px-2 pt-2 pb-[calc(.5rem+env(safe-area-inset-bottom))]">
-        {navigation.map(({name, href, Icon}) => (
-          <li key={href}>
-            <Link href={href} aria-current={pathname === href ? "page" : undefined}
-              className={cn("flex min-h-[52px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium transition-colors motion-safe:active:scale-95", pathname === href ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-secondary/70 hover:text-foreground")}>
-              <Icon aria-hidden="true" size={21} strokeWidth={pathname === href ? 2.2 : 1.7} />
-              {name}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-    </>
+    <Link href={href} aria-current={active ? "page" : undefined} className={cn(
+      "relative isolate flex items-center justify-center rounded-full font-medium transition-colors duration-150 motion-safe:active:scale-[.97]",
+      mobile ? "min-h-[54px] flex-col gap-0.5 px-1 text-[11px]" : "min-h-11 gap-1.5 px-3 lg:px-4 text-sm",
+      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+    )}>
+      {active && <motion.span aria-hidden="true" layoutId={mobile ? "mobile-glass-selection" : "desktop-glass-selection"} initial={false} className="glass-selection absolute inset-0 rounded-full -z-10" transition={reduceMotion ? {duration: 0} : {type: "spring", stiffness: 440, damping: 35}} />}
+      {mobile && <Icon aria-hidden="true" size={21} strokeWidth={active ? 2.2 : 1.7} />}
+      <span>{name}</span>
+    </Link>
   );
 }
 
+export function Navbar() {
+  const pathname = usePathname();
+  const reduceMotion = useReducedMotion();
+  return (
+    <>
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="mx-auto max-w-5xl px-3 pt-3 sm:px-6 sm:pt-4 lg:px-8">
+          <nav className="glass-surface flex items-center justify-between rounded-[26px] px-3 sm:px-5 py-2 sm:py-2.5 min-w-0" aria-label="Main navigation">
+            <Link href="/" className="group flex min-h-11 items-center gap-2.5 shrink-0 rounded-full">
+              <span className="glass-selection flex size-8 items-center justify-center rounded-full text-xs font-bold text-primary">A</span>
+              <span className="block text-sm font-semibold tracking-tight text-foreground">Andrei Marin</span>
+            </Link>
+            <ul className="hidden sm:flex items-center gap-1">
+              {navigation.map((item) => <li key={item.href}><NavLink item={item} active={pathname === item.href} reduceMotion={reduceMotion} /></li>)}
+              <li className="ml-2 pl-2 border-l border-border/70"><ThemeToggle /></li>
+            </ul>
+            <div className="flex sm:hidden items-center shrink-0"><ThemeToggle /></div>
+          </nav>
+        </div>
+      </header>
+      <nav aria-label="Mobile navigation" className="glass-surface fixed inset-x-3 bottom-[calc(.625rem+env(safe-area-inset-bottom))] z-40 rounded-[30px] sm:hidden">
+        <ul className="grid grid-cols-4 gap-1 p-1.5">
+          {navigation.map((item) => <li key={item.href} className="min-w-0"><NavLink item={item} active={pathname === item.href} mobile reduceMotion={reduceMotion} /></li>)}
+        </ul>
+      </nav>
+    </>
+  );
+}
 export default Navbar;
