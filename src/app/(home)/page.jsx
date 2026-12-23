@@ -24,11 +24,11 @@ export default function Home() {
               Andrei Marin <span aria-hidden="true">/</span> Software Engineer II
             </p>
             <h1 className="mt-5 text-4xl font-semibold tracking-[-0.045em] leading-[1.1] text-foreground sm:text-5xl lg:text-6xl text-balance">
-              Building fintech<br className="hidden lg:block" /> and <span className="text-primary">mobile experiences.</span>
+              Curious by nature.<br className="hidden lg:block" /> <span className="text-primary">Builder by choice.</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               A product-minded software engineer working across web and native iOS and Android.
-              At <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary">Starpay</a>, I help build fintech products. Outside work, I create open-source experiences like Sliver.
+              At <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline decoration-border underline-offset-4 hover:text-primary">Starpay</a>, I help build fintech products. Outside work, I explore everyday problems and turn ideas into open-source tools like Sliver.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link href="#selected-work" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-colors">
