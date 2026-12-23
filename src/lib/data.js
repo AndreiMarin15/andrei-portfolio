@@ -13,6 +13,7 @@ import dlsuorghub from "@/app/assets/images/dlsu-org-hub.png";
 import planningPoker from "@/app/assets/images/planning-poker.png";
 import step from "@/app/assets/images/step_copy.jpg";
 import sliver from "@/app/assets/images/sliver.svg";
+import space from "@/app/assets/images/space.svg";
 
 export const personalInfo = {
   name: "Andrei Marin",
@@ -180,6 +181,22 @@ export const projects = [
   deployment: null,
   year: "2026",
   featured: true,
+  },
+  {
+    title: "SPACE",
+    slug: "space",
+    description:
+      "Built an internal, company-wide asset and inventory management platform from scratch. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
+    summary: "An internal asset and inventory platform built from scratch, with cross-team notifications, role-based access, and QR asset lookup.",
+    role: "Full-stack Developer · Built from scratch",
+    image: space,
+    imageAlt: "SPACE asset management dashboard recreated with entirely fictional sample data",
+    imageCaption: "Recreated dashboard · Fictional data only",
+    technologies: ["Asset management", "Role-based access", "QR codes", "Notifications"],
+    github: null,
+    deployment: null,
+    year: "2026",
+    featured: true,
   },
   {
     title: "Endotracker",

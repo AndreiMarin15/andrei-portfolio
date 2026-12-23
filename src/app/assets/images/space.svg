@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">SPACE inventory dashboard — demonstration data</title><desc id="desc">Recreated dashboard with entirely fictional asset counts, categories, acquisition trends and sample activities. No real company records.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1440" height="900" rx="0" fill="#f5f7fa" stroke="none" stroke-width="1"/>
+<rect x="0" y="0" width="224" height="900" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<line x1="224" y1="0" x2="224" y2="900" stroke="#dce3ed" stroke-width="1"/>
+<rect x="24" y="23" width="40" height="40" rx="11" fill="#eef2ff" stroke="none" stroke-width="1"/>
+<text x="44" y="50" font-size="24" fill="#4356bf" font-weight="700" text-anchor="middle">S</text>
+<text x="76" y="42" font-size="23" fill="#17243a" font-weight="700" text-anchor="start">SPACE</text>
+<text x="76" y="62" font-size="11" fill="#64748b" font-weight="500" text-anchor="start">Asset management</text>
+<rect x="15" y="100" width="194" height="45" rx="9" fill="#edf0ff" stroke="none" stroke-width="1"/>
+<text x="35" y="129" font-size="19" fill="#4356bf" font-weight="700" text-anchor="start">▦</text>
+<text x="64" y="128" font-size="15" fill="#4356bf" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="35" y="179" font-size="19" fill="#52637a" font-weight="600" text-anchor="start">◇</text>
+<text x="64" y="179" font-size="14" fill="#334155" font-weight="500" text-anchor="start">Asset inventory</text>
+<text x="35" y="225" font-size="19" fill="#52637a" font-weight="600" text-anchor="start">▤</text>
+<text x="64" y="225" font-size="14" fill="#334155" font-weight="500" text-anchor="start">Categories</text>
+<text x="35" y="271" font-size="19" fill="#52637a" font-weight="600" text-anchor="start">♙</text>
+<text x="64" y="271" font-size="14" fill="#334155" font-weight="500" text-anchor="start">People</text>
+<rect x="224" y="0" width="1216" height="73" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<line x1="224" y1="73" x2="1440" y2="73" stroke="#dce3ed" stroke-width="1"/>
+<rect x="252" y="17" width="375" height="38" rx="8" fill="#f5f7fa" stroke="#dce3ed" stroke-width="1"/>
+<circle cx="272" cy="35" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/><path d="M277 40l6 6" stroke="#94a3b8" stroke-width="2"/>
+<text x="294" y="41" font-size="14" fill="#64748b" font-weight="400" text-anchor="start">Search assets and categories</text>
+<rect x="1116" y="19" width="140" height="34" rx="17" fill="#eaf2ff" stroke="none" stroke-width="1"/>
+<text x="1186" y="41" font-size="12" fill="#315c97" font-weight="700" text-anchor="middle">DEMO DATA</text>
+<rect x="1280" y="19" width="126" height="34" rx="8" fill="#fff" stroke="#dce3ed" stroke-width="1"/>
+<text x="1343" y="41" font-size="12" fill="#52637a" font-weight="500" text-anchor="middle">Sample viewer</text>
+<text x="254" y="122" font-size="30" fill="#182537" font-weight="700" text-anchor="start">Dashboard</text>
+<text x="254" y="147" font-size="15" fill="#64748b" font-weight="400" text-anchor="start">Illustrative overview of asset status and activity</text>
+<rect x="1296" y="110" width="111" height="36" rx="8" fill="#fff" stroke="#dce3ed" stroke-width="1"/>
+<text x="1351" y="133" font-size="14" fill="#53657c" font-weight="600" text-anchor="middle">Export</text>
+<rect x="254" y="172" width="219" height="88" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="254" y="181" width="4" height="70" rx="2" fill="#5365d5" stroke="none" stroke-width="1"/>
+<text x="272" y="211" font-size="28" fill="#17243a" font-weight="700" text-anchor="start">480</text>
+<text x="272" y="237" font-size="13" fill="#66768d" font-weight="500" text-anchor="start">Total assets</text>
+<rect x="487" y="172" width="219" height="88" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="487" y="181" width="4" height="70" rx="2" fill="#129386" stroke="none" stroke-width="1"/>
+<text x="505" y="211" font-size="28" fill="#17243a" font-weight="700" text-anchor="start">92</text>
+<text x="505" y="237" font-size="13" fill="#66768d" font-weight="500" text-anchor="start">Available</text>
+<rect x="720" y="172" width="219" height="88" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="720" y="181" width="4" height="70" rx="2" fill="#3bc68c" stroke="none" stroke-width="1"/>
+<text x="738" y="211" font-size="28" fill="#17243a" font-weight="700" text-anchor="start">340</text>
+<text x="738" y="237" font-size="13" fill="#66768d" font-weight="500" text-anchor="start">Deployed</text>
+<rect x="953" y="172" width="219" height="88" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="953" y="181" width="4" height="70" rx="2" fill="#e4a01b" stroke="none" stroke-width="1"/>
+<text x="971" y="211" font-size="28" fill="#17243a" font-weight="700" text-anchor="start">8</text>
+<text x="971" y="237" font-size="13" fill="#66768d" font-weight="500" text-anchor="start">Under repair</text>
+<rect x="1186" y="172" width="219" height="88" rx="12" fill="#fff" stroke="none" stroke-width="1"/>
+<rect x="1186" y="181" width="4" height="70" rx="2" fill="#d95454" stroke="none" stroke-width="1"/>
+<text x="1204" y="211" font-size="28" fill="#17243a" font-weight="700" text-anchor="start">40</text>
+<text x="1204" y="237" font-size="13" fill="#66768d" font-weight="500" text-anchor="start">Retired</text>
+<rect x="254" y="282" width="410" height="258" rx="12" fill="#fff" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="315" font-size="18" fill="#17243a" font-weight="700" text-anchor="start">Category breakdown</text>
+<circle cx="374" cy="419" r="62" fill="none" stroke="#168c86" stroke-width="24" stroke-dasharray="155.823 233.734" stroke-dashoffset="-0.000" transform="rotate(-90 374 419)"/>
+<rect x="475" y="345" width="11" height="11" rx="2" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="496" y="355" font-size="12" fill="#52637a" font-weight="400" text-anchor="start">Hardware</text>
+<text x="636" y="355" font-size="12" fill="#52637a" font-weight="600" text-anchor="end">40%</text>
+<circle cx="374" cy="419" r="62" fill="none" stroke="#417cf3" stroke-width="24" stroke-dasharray="97.389 292.168" stroke-dashoffset="-155.823" transform="rotate(-90 374 419)"/>
+<rect x="475" y="375" width="11" height="11" rx="2" fill="#417cf3" stroke="none" stroke-width="1"/>
+<text x="496" y="385" font-size="12" fill="#52637a" font-weight="400" text-anchor="start">Software</text>
+<text x="636" y="385" font-size="12" fill="#52637a" font-weight="600" text-anchor="end">25%</text>
+<circle cx="374" cy="419" r="62" fill="none" stroke="#f5a623" stroke-width="24" stroke-dasharray="77.911 311.646" stroke-dashoffset="-253.212" transform="rotate(-90 374 419)"/>
+<rect x="475" y="405" width="11" height="11" rx="2" fill="#f5a623" stroke="none" stroke-width="1"/>
+<text x="496" y="415" font-size="12" fill="#52637a" font-weight="400" text-anchor="start">Office equipment</text>
+<text x="636" y="415" font-size="12" fill="#52637a" font-weight="600" text-anchor="end">20%</text>
+<circle cx="374" cy="419" r="62" fill="none" stroke="#696ed6" stroke-width="24" stroke-dasharray="38.956 350.602" stroke-dashoffset="-331.124" transform="rotate(-90 374 419)"/>
+<rect x="475" y="435" width="11" height="11" rx="2" fill="#696ed6" stroke="none" stroke-width="1"/>
+<text x="496" y="445" font-size="12" fill="#52637a" font-weight="400" text-anchor="start">Furniture</text>
+<text x="636" y="445" font-size="12" fill="#52637a" font-weight="600" text-anchor="end">10%</text>
+<circle cx="374" cy="419" r="62" fill="none" stroke="#d95454" stroke-width="24" stroke-dasharray="19.478 370.080" stroke-dashoffset="-370.080" transform="rotate(-90 374 419)"/>
+<rect x="475" y="465" width="11" height="11" rx="2" fill="#d95454" stroke="none" stroke-width="1"/>
+<text x="496" y="475" font-size="12" fill="#52637a" font-weight="400" text-anchor="start">Other</text>
+<text x="636" y="475" font-size="12" fill="#52637a" font-weight="600" text-anchor="end">5%</text>
+<text x="374" y="424" font-size="22" fill="#17243a" font-weight="700" text-anchor="middle">480</text>
+<rect x="684" y="282" width="723" height="258" rx="12" fill="#fff" stroke="#dce3ed" stroke-width="1"/>
+<text x="708" y="315" font-size="18" fill="#17243a" font-weight="700" text-anchor="start">Asset acquisitions (12 months)</text>
+<line x1="710" y1="353" x2="1384" y2="353" stroke="#edf1f6" stroke-width="1"/>
+<line x1="710" y1="395" x2="1384" y2="395" stroke="#edf1f6" stroke-width="1"/>
+<line x1="710" y1="437" x2="1384" y2="437" stroke="#edf1f6" stroke-width="1"/>
+<line x1="710" y1="479" x2="1384" y2="479" stroke="#edf1f6" stroke-width="1"/>
+<rect x="721" y="431" width="31" height="48" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="736" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Jan</text>
+<rect x="776" y="403" width="31" height="76" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="791" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Feb</text>
+<rect x="831" y="419" width="31" height="60" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="846" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Mar</text>
+<rect x="886" y="371" width="31" height="108" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="901" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Apr</text>
+<rect x="941" y="407" width="31" height="72" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="956" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">May</text>
+<rect x="996" y="391" width="31" height="88" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1011" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Jun</text>
+<rect x="1051" y="439" width="31" height="40" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1066" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Jul</text>
+<rect x="1106" y="355" width="31" height="124" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1121" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Aug</text>
+<rect x="1161" y="411" width="31" height="68" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1176" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Sep</text>
+<rect x="1216" y="379" width="31" height="100" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1231" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Oct</text>
+<rect x="1271" y="427" width="31" height="52" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1286" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Nov</text>
+<rect x="1326" y="399" width="31" height="80" rx="4" fill="#168c86" stroke="none" stroke-width="1"/>
+<text x="1341" y="503" font-size="10" fill="#64748b" font-weight="400" text-anchor="middle">Dec</text>
+<rect x="254" y="560" width="1153" height="282" rx="12" fill="#fff" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="596" font-size="18" fill="#17243a" font-weight="700" text-anchor="start">Recent activity log</text>
+<text x="275" y="638" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Time</text>
+<text x="430" y="638" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Team</text>
+<text x="603" y="638" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Action</text>
+<text x="765" y="638" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Asset</text>
+<text x="1142" y="638" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Details</text>
+<line x1="275" y1="652" x2="1386" y2="652" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="672" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Today</text>
+<text x="430" y="672" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Asset team</text>
+<text x="603" y="672" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Registered</text>
+<text x="765" y="672" font-size="13" fill="#168c86" font-weight="600" text-anchor="start">Example laptop</text>
+<text x="1142" y="672" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">IT / Finance notified</text>
+<line x1="275" y1="695" x2="1386" y2="695" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="715" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Today</text>
+<text x="430" y="715" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">IT</text>
+<text x="603" y="715" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Updated</text>
+<text x="765" y="715" font-size="13" fill="#168c86" font-weight="600" text-anchor="start">Example workstation</text>
+<text x="1142" y="715" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Hardware details added</text>
+<line x1="275" y1="738" x2="1386" y2="738" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="758" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Yesterday</text>
+<text x="430" y="758" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Finance</text>
+<text x="603" y="758" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Updated</text>
+<text x="765" y="758" font-size="13" fill="#168c86" font-weight="600" text-anchor="start">Example software license</text>
+<text x="1142" y="758" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Financial details added</text>
+<line x1="275" y1="781" x2="1386" y2="781" stroke="#dce3ed" stroke-width="1"/>
+<text x="275" y="801" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Yesterday</text>
+<text x="430" y="801" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Asset team</text>
+<text x="603" y="801" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Deployed</text>
+<text x="765" y="801" font-size="13" fill="#168c86" font-weight="600" text-anchor="start">Example office chair</text>
+<text x="1142" y="801" font-size="13" fill="#52637a" font-weight="400" text-anchor="start">Assigned for use</text>
+<text x="254" y="874" font-size="12" fill="#64748b" font-weight="700" text-anchor="start">Illustration · ALL VALUES AND RECORDS ARE FICTIONAL</text>
+</g></svg>

@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, projectAnchor } from "@/lib/data";
 
 export function FeaturedPreview() {
-  const selected = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)"]
+  const selected = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]
     .map((title) => projects.find((project) => project.title === title)).filter(Boolean);
 
   return (
@@ -19,15 +19,16 @@ export function FeaturedPreview() {
             All projects <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2">
           {selected.map((project, i) => (
             <article key={project.title} className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary/50">
               <Link href={`/experience#${projectAnchor(project)}`} className="flex flex-col flex-1 focus-visible:ring-inset">
                 <div className="relative aspect-[16/10] border-b border-border bg-muted overflow-hidden">
-                  <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 767px) 100vw, 33vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                  <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
                 </div>
+                {project.imageCaption && <p className="px-5 py-2 text-xs text-muted-foreground border-b border-border">{project.imageCaption}</p>}
                 <div className="flex-1 flex flex-col p-5">
-                  <p className="text-xs font-medium text-muted-foreground">{["Independent product · Open source", "Native mobile · Fintech", "Internal product · Workflow"][i]}</p>
+                  <p className="text-xs font-medium text-muted-foreground">{["Independent product · Open source", "Native mobile · Fintech", "Internal product · Workflow", "Internal product · Asset management"][i]}</p>
                   <h3 className="mt-2 font-semibold text-lg tracking-tight flex items-start justify-between gap-2">
                     {i === 2 ? "STEP" : project.title}
                     <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 mt-1 text-muted-foreground group-hover:text-primary" />

@@ -39,8 +39,8 @@ export default function Home() {
               </a>
             </div>
             <div className="mt-4 flex flex-wrap items-center gap-1">
-              <Link href="/hiring" className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-primary hover:bg-secondary transition-colors">
-                <FileText aria-hidden="true" className="size-4" /> Hiring brief
+              <Link href="/impact" className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-sm font-medium text-primary hover:bg-secondary transition-colors">
+                <FileText aria-hidden="true" className="size-4" /> Engineering impact
               </Link>
               {links.map(({ label, href, Icon }) => (
                 <a key={label} href={href} aria-label={label} title={label} target={label === "Email" ? undefined : "_blank"} rel="noopener noreferrer" className="flex size-11 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-primary transition-colors">

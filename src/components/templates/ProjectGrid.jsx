@@ -62,10 +62,13 @@ function ProjectCard({ project, index }) {
         </DialogTrigger>
         <DialogContent className="w-[calc(100%-2rem)] max-w-5xl p-4 sm:p-6 rounded-2xl" aria-describedby={undefined}>
           <DialogTitle className="pr-8">{project.title}</DialogTitle>
+          {project.imageCaption && <p className="text-sm text-muted-foreground">{project.imageCaption}</p>}
           <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} className="w-full h-auto max-h-[75vh] object-contain rounded-lg" sizes="(max-width: 1024px) 100vw, 1024px" />
         </DialogContent>
         </Dialog>
       )}
+
+      {project.imageCaption && <p className="px-5 py-2 border-b border-border text-xs text-muted-foreground">{project.imageCaption}</p>}
 
       {/* Content */}
       <div className="p-5 flex flex-col flex-1">
@@ -167,7 +170,7 @@ function ProjectCard({ project, index }) {
 }
 
 export function ProjectGrid() {
-  const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)"];
+  const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"];
   const rank = (p) => priority.includes(p.title) ? priority.indexOf(p.title) : priority.length;
   const featured = projects.filter((p) => p.featured).sort((a, b) => rank(a) - rank(b));
   const other = projects.filter((p) => !p.featured);

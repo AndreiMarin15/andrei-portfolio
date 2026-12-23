@@ -10,7 +10,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const navigation = [
   { name: "About", href: "/" },
   { name: "Work", href: "/experience" },
-  { name: "Hiring", href: "/hiring" },
+  { name: "Impact", href: "/impact" },
   { name: "Contact", href: "/contact" },
 ];
 
