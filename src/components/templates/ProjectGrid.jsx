@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { projects, projectAnchor } from "@/lib/data";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Download, Maximize2 } from "lucide-react";
+import { PhoneMockup } from "@/components/PhoneMockup";
 
 function ProjectCard({ project }) {
   const reduceMotion = useReducedMotion();
@@ -33,13 +34,15 @@ function ProjectCard({ project }) {
           className="relative block w-full aspect-video overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           aria-label={`Expand ${project.title} image`}
         >
-          <Image
-            src={project.image}
-            alt={project.imageAlt ?? `Screenshot of ${project.title}`}
-            fill
-            className="object-cover transition-all duration-500 motion-safe:group-hover:scale-[1.03] group-hover:brightness-110"
-            sizes="(max-width: 768px) 100vw, 50vw"
-          />
+          {project.imagePresentation === "phone" ? <PhoneMockup project={project} /> : (
+            <Image
+              src={project.image}
+              alt={project.imageAlt ?? `Screenshot of ${project.title}`}
+              fill
+              className="object-cover transition-all duration-500 motion-safe:group-hover:scale-[1.03] group-hover:brightness-110"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
+          )}
 
 
           <span className="absolute right-3 top-3 flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-transform motion-safe:group-hover:scale-105">
@@ -50,10 +53,16 @@ function ProjectCard({ project }) {
         <DialogContent className="w-full max-w-5xl sm:w-[calc(100%-2rem)] p-4 sm:p-6 max-h-[88dvh] overflow-y-auto rounded-t-[28px] sm:rounded-[24px] top-auto bottom-0 left-0 translate-x-0 translate-y-0 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 data-[state=open]:slide-in-from-bottom-5 data-[state=closed]:slide-out-to-bottom-5 data-[state=open]:slide-in-from-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:slide-out-to-left-0 data-[state=closed]:slide-out-to-top-0" aria-describedby={undefined}>
           <DialogTitle className="pr-12 leading-snug">{project.title}</DialogTitle>
           {project.imageCaption && <p className="text-sm text-muted-foreground">{project.imageCaption}</p>}
-          <div className="relative w-full aspect-[16/10] max-h-[65dvh] overflow-hidden rounded-xl border border-border bg-muted">
-            {!previewLoaded && !previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="status">Loading preview…</div>}
-            {previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="alert">Preview unavailable. Close and try again.</div>}
-            <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill loading="eager" onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} className={`object-contain transition-opacity duration-200 ${previewLoaded ? "opacity-100" : "opacity-0"}`} sizes="(max-width: 1024px) 100vw, 1024px" />
+          <div className={`relative w-full overflow-hidden rounded-xl border border-border bg-muted ${project.imagePresentation === "phone" ? "h-[62dvh] max-h-[650px]" : "aspect-[16/10] max-h-[65dvh]"}`}>
+            {project.imagePresentation === "phone" ? (
+              <PhoneMockup project={project} expanded previewLoaded={previewLoaded} previewError={previewError} onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} />
+            ) : (
+              <>
+                {!previewLoaded && !previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="status">Loading preview…</div>}
+                {previewError && <div className="absolute inset-0 grid place-items-center text-sm text-muted-foreground" role="alert">Preview unavailable. Close and try again.</div>}
+                <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill loading="eager" onLoad={() => setPreviewLoaded(true)} onError={() => setPreviewError(true)} className={`object-contain transition-opacity duration-200 ${previewLoaded ? "opacity-100" : "opacity-0"}`} sizes="(max-width: 1024px) 100vw, 1024px" />
+              </>
+            )}
           </div>
         </DialogContent>
         </Dialog>

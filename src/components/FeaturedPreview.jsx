@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { projects, projectAnchor } from "@/lib/data";
+import { PhoneMockup } from "@/components/PhoneMockup";
 
 export function FeaturedPreview() {
   const selected = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]
@@ -24,7 +25,9 @@ export function FeaturedPreview() {
             <article key={project.title} className="group flex flex-col overflow-hidden rounded-[22px] border border-border bg-card transition-colors hover:border-primary/50">
               <Link href={`/experience#${projectAnchor(project)}`} className="flex flex-col flex-1 focus-visible:ring-inset motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.988]">
                 <div className="relative aspect-[16/10] border-b border-border bg-muted overflow-hidden">
-                  <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                  {project.imagePresentation === "phone" ? <PhoneMockup project={project} /> : (
+                    <Image src={project.image} alt={project.imageAlt ?? `Screenshot of ${project.title}`} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.025]" />
+                  )}
                 </div>
                 {project.imageCaption && <p className="px-5 py-2 text-xs text-muted-foreground border-b border-border">{project.imageCaption}</p>}
                 <div className="flex-1 flex flex-col p-5">

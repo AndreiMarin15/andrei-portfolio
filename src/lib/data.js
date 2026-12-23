@@ -152,6 +152,8 @@ export const projects = [
     summary: "Native iOS and Android wallet development, focused on payments, transactions and everyday account experiences.",
     role: "Software Engineer II · Mobile",
     image: starpayapp,
+    imagePresentation: "phone",
+    imageAlt: "Original Starpay wallet home screen displayed in a phone frame",
     technologies: ["Swift", "Kotlin", "Java", "Instapay"],
     github: null,
     deployment: "https://www.starpay.com.ph/create-account/",

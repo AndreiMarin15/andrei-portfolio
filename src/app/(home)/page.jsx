@@ -67,7 +67,7 @@ export default function Home() {
       <section aria-labelledby="about-story" className="border-t border-border px-6 py-14 sm:py-16 lg:px-8">
         <div className="mx-auto max-w-5xl grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] md:gap-12 items-start">
           <div>
-            <h2 id="about-story" className="text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>
+            <h2 id="about-story" className="scroll-mt-28 text-2xl font-semibold tracking-tight sm:text-3xl text-foreground">Get to know me</h2>
             <JourneyArtwork />
           </div>
           <div className="space-y-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
