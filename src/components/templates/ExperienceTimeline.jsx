@@ -11,6 +11,7 @@ function ExperienceGroup({ title, entries, primary = false }) {
               <div className="min-w-0">
                 <h3 className="font-semibold text-base leading-snug text-foreground">{exp.company}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{exp.position}</p>
+                {exp.detail && <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{exp.detail}</p>}
               </div>
               <span className="shrink-0 text-xs leading-relaxed text-muted-foreground tabular-nums sm:pt-0.5">{exp.date}</span>
             </div>

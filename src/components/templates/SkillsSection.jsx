@@ -6,6 +6,7 @@ const categories = [
   { key: "design", label: "Design & API", description: "Design tools and API development" },
   { key: "databases", label: "Databases", description: "Data persistence and management" },
   { key: "devTools", label: "Dev Tools", description: "Daily workflow and infrastructure" },
+  { key: "ai", label: "AI & Developer Productivity", description: "Development workflows" },
 ];
 const displayNames = {
   javascript: "JavaScript", typescript: "TypeScript", cpp: "C++",

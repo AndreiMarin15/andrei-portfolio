@@ -42,12 +42,14 @@ export const experiences = [
   {
     company: "Tolstoy",
     position: "Full Stack Developer",
+    detail: "Delivered 20+ features across three fashion-brand products.",
     date: "February 2025 - May 2025",
     type: "work",
   },
   {
     company: "Control Flow Labs",
     position: "Full Stack Developer",
+    detail: "Helped lead development of a customer-service dashboard handling 600+ daily live chats.",
     date: "April 2024 - February 2025",
     type: "work",
   },
@@ -175,7 +177,7 @@ export const projects = [
     title: "Starpay App",
     description:
       "Contributed to the native iOS and Android wallet apps, building and refining everyday transaction flows and account experiences across Swift and Kotlin.",
-    summary: "Contributed to the native iOS and Android wallet apps, focusing on payments, transaction flows and account experiences",
+    summary: "Contributed to native iOS and Android wallet apps serving 1M+ users, focusing on payments, transaction flows and account experiences",
     role: "Software Engineer II · Mobile",
     image: starpayapp,
     imagePresentation: "phone",
@@ -338,11 +340,11 @@ export const projects = [
 export const skills = {
   languages: [
     "Javascript", "Typescript", "Dart", "Swift", "Java",
-    "Kotlin", "PHP", "Python", "C", "Cpp",
+    "Kotlin", "PHP", "Python", "Go", "C", "Cpp",
   ],
   frameworks: [
     "NextJS", "React", "VueJS", "Flutter", "NodeJS",
-    "ExpressJS", "Bun", "npm", "yarn",
+    "ExpressJS", "SwiftUI", "UIKit", "Jetpack Compose", "Bun", "npm", "yarn",
   ],
   design: [
     "tailwind", "bootstrap", "Figma", "materialui",
@@ -351,6 +353,10 @@ export const skills = {
   databases: [
     "MongoDB", "Firebase", "Supabase", "Postgresql",
     "MySQL", "SQLite", "Notion", "Prisma",
+  ],
+  ai: [
+    "AI-assisted software engineering", "Agentic coding workflows",
+    "Prompt and context engineering", "AI-assisted code review and testing",
   ],
   devTools: [
     "Docker", "Vercel", "Git", "Github", "Gitlab",

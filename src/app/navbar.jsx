@@ -1,6 +1,6 @@
 "use client";
 
-import { UserRound, BriefcaseBusiness, TrendingUp, Mail } from "lucide-react";
+import { UserRound, BriefcaseBusiness, Mail } from "lucide-react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 const navigation = [
   { name: "About", href: "/", Icon: UserRound },
   { name: "Work", href: "/experience", Icon: BriefcaseBusiness },
-  { name: "Impact", href: "/impact", Icon: TrendingUp },
   { name: "Contact", href: "/contact", Icon: Mail },
 ];
 
@@ -49,7 +48,7 @@ export function Navbar() {
         </nav>
       </header>
       <nav aria-label="Mobile navigation" className="mobile-site-nav sm:hidden">
-        <ul className="grid grid-cols-4 portfolio-shell">
+        <ul className="grid grid-cols-3 portfolio-shell">
           {navigation.map(item => <li key={item.href} className="min-w-0"><NavLink item={item} active={pathname===item.href||(item.href==="/experience"&&pathname.startsWith("/projects/"))} mobile reduceMotion={reduceMotion}/></li>)}
         </ul>
       </nav>
