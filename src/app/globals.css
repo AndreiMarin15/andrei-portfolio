@@ -25,11 +25,14 @@
     --input: 215 14% 53%;
     --ring: 213 35% 31%;
     --radius: 0.75rem;
+    --brand-mark: #202429;
+    --brand-sunrise: #ef7846;
   }
 
   .dark {
     /* Near-black graphite with silver-blue accents. */
     --background: 220 15% 5%;
+    --brand-mark: #d5d9de;
     --foreground: 215 18% 95%;
     --card: 220 13% 9%;
     --card-foreground: 215 18% 95%;
@@ -263,6 +266,7 @@
 
 /* Personal mark and case-study typography: content, not decorative effects. */
 .brand-link .brand-name { color: hsl(var(--foreground)); }
+.brand-monogram { color: var(--brand-mark); }
 .type-accent { color: hsl(var(--primary)); }
 .signature-line {
   margin-top: .6rem;

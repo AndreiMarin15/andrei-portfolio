@@ -126,7 +126,7 @@ export default async function ProjectPage({params}) {
         <div>
           {previous && <Link href={projectPath(previous)} className="text-action"><ArrowLeft size={15} aria-hidden="true"/> {previous.title}</Link>}
         </div>
-        <Monogram className="hidden sm:block w-8 h-6 shrink-0 text-muted-foreground"/>
+        <Monogram className="hidden sm:block w-11 h-auto shrink-0"/>
         <Link href={projectPath(next)} className="text-action">Next: {next.title} <ArrowRight size={15} aria-hidden="true"/></Link>
       </footer>
     </article>

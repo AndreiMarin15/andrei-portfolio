@@ -39,7 +39,7 @@ export function Navbar() {
       <header className="site-header">
         <nav className="portfolio-shell flex min-h-16 items-center justify-between gap-3" aria-label="Main navigation">
           <Link href="/" className="brand-link inline-flex min-h-11 items-center gap-2 shrink-0">
-            <Monogram className="w-7 h-[21px] text-primary" /> <span className="brand-name">Andrei Marin</span>
+            <Monogram className="w-11 h-auto shrink-0" /> <span className="brand-name">Andrei Marin</span>
           </Link>
           <ul className="hidden sm:flex items-center gap-3">
             {navigation.map(item => <li key={item.href}><NavLink item={item} active={pathname===item.href||(item.href==="/experience"&&pathname.startsWith("/projects/"))} reduceMotion={reduceMotion}/></li>)}
