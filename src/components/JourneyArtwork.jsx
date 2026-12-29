@@ -5,7 +5,7 @@ export function JourneyArtwork() {
       aria-hidden="true"
       focusable="false"
       viewBox="0 0 340 320"
-      className="hidden md:block mt-9 w-full max-w-[320px] text-primary"
+      className="hidden md:block mt-7 w-full max-w-[200px] opacity-75 text-primary"
       fill="none"
     >
       <defs>

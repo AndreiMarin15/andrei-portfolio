@@ -3,13 +3,12 @@
 import { useSyncExternalStore, useEffect } from "react";
 import * as Tabs from "@radix-ui/react-tabs";
 import { motion, useReducedMotion } from "framer-motion";
-import { Folder, BriefcaseBusiness, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const sections = [
-  { id: "projects", label: "Projects", Icon: Folder },
-  { id: "experience", label: "Experience", Icon: BriefcaseBusiness },
-  { id: "skills", label: "Skills", Icon: Sparkles },
+  { id: "projects", label: "Projects" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
 ];
 
 function subscribe(callback) {
@@ -56,10 +55,9 @@ export function SectionNav({ projects, experience, skills }) {
   return (
     <Tabs.Root value={active} onValueChange={select}>
       <Tabs.List aria-label="Work sections" className="grid grid-cols-3 sm:flex sm:gap-6 border-b border-border mb-6 sm:mb-8">
-        {sections.map(({id, label, Icon}) => (
+        {sections.map(({id, label}) => (
           <Tabs.Trigger key={id} value={id}
-            className={cn("relative flex min-h-12 items-center justify-center gap-2 px-2 sm:px-2.5 text-sm font-medium transition-colors duration-150 rounded-t-md focus-visible:outline-offset-[-3px] motion-safe:active:scale-[.98]", active === id ? "text-primary" : "text-muted-foreground hover:text-foreground hover:bg-secondary/45")}>
-            <Icon aria-hidden="true" className="size-4 hidden sm:block" strokeWidth={1.7} />
+            className={cn("relative flex min-h-12 items-center justify-center gap-2 px-2 sm:px-2.5 text-sm font-medium transition-colors duration-150 rounded-t-md focus-visible:outline-offset-[-3px] motion-safe:active:scale-[.98]", active === id ? "text-primary" : "text-muted-foreground hover:text-foreground ")}>
             {label}
             {active === id && <motion.span aria-hidden="true" layoutId="work-tab-indicator" initial={false} className="absolute -bottom-px inset-x-0 h-0.5 bg-primary rounded-full" transition={reduceMotion ? {duration: 0} : {type: "spring", stiffness: 450, damping: 36}} />}
           </Tabs.Trigger>

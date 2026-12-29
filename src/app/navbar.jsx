@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { motion, useReducedMotion } from "framer-motion";
+import { Monogram } from "@/components/Monogram";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const navigation = [
@@ -18,12 +19,14 @@ function NavLink({ item, active, mobile, reduceMotion }) {
   const {name, href, Icon} = item;
   return (
     <Link href={href} aria-current={active ? "page" : undefined} className={cn(
-      "relative isolate flex items-center justify-center rounded-2xl font-medium transition-colors duration-150 motion-safe:active:scale-[.97]",
-      mobile ? "min-h-[54px] flex-col gap-0.5 px-1 text-[11px]" : "min-h-11 gap-1.5 px-3 lg:px-4 text-sm",
-      active ? "text-primary" : "text-muted-foreground hover:text-foreground"
+      "relative flex items-center justify-center font-medium transition-colors duration-150",
+      mobile ? "min-h-[58px] flex-col gap-1 px-1 text-xs" : "min-h-14 px-2 lg:px-3 text-sm",
+      active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
     )}>
-      {active && <motion.span aria-hidden="true" layoutId={mobile ? "mobile-frost-selection" : "desktop-frost-selection"} initial={false} className="frost-selection absolute inset-0 rounded-2xl -z-10" transition={reduceMotion ? {duration: 0} : {type: "spring", stiffness: 440, damping: 35}} />}
-      {mobile && <Icon aria-hidden="true" size={21} strokeWidth={active ? 2.2 : 1.7} />}
+      {active && <motion.span aria-hidden="true" layoutId={mobile ? "mobile-nav-line" : "desktop-nav-line"} initial={false}
+        className={cn("absolute h-0.5 bg-primary",mobile ? "top-0 inset-x-[28%]" : "bottom-0 inset-x-2")}
+        transition={reduceMotion ? {duration:0} : {type:"spring",stiffness:420,damping:38}} />}
+      {mobile && <Icon aria-hidden="true" size={20} strokeWidth={active ? 2 : 1.65} />}
       <span>{name}</span>
     </Link>
   );
@@ -34,24 +37,20 @@ export function Navbar() {
   const reduceMotion = useReducedMotion();
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50">
-        <div className="mx-auto max-w-[68rem] px-4 pt-3 sm:px-6 sm:pt-4 lg:px-8">
-          <nav className="frost-surface flex items-center justify-between rounded-2xl px-3 sm:px-5 py-2 sm:py-2.5 min-w-0" aria-label="Main navigation">
-            <Link href="/" className="group flex min-h-11 items-center gap-2.5 shrink-0 rounded-full">
-              <span className="frost-selection flex size-8 items-center justify-center rounded-full text-xs font-bold text-primary">A</span>
-              <span className="block text-sm font-semibold tracking-tight text-foreground">Andrei Marin</span>
-            </Link>
-            <ul className="hidden sm:flex items-center gap-1">
-              {navigation.map((item) => <li key={item.href}><NavLink item={item} active={pathname === item.href} reduceMotion={reduceMotion} /></li>)}
-              <li className="ml-2 pl-2 border-l border-border/70"><ThemeToggle /></li>
-            </ul>
-            <div className="flex sm:hidden items-center shrink-0"><ThemeToggle /></div>
-          </nav>
-        </div>
+      <header className="site-header">
+        <nav className="portfolio-shell flex min-h-16 items-center justify-between gap-3" aria-label="Main navigation">
+          <Link href="/" className="brand-link inline-flex min-h-11 items-center gap-2 shrink-0">
+            <Monogram className="w-7 h-[21px] text-primary" /> <span className="brand-name">Andrei Marin</span>
+          </Link>
+          <ul className="hidden sm:flex items-center gap-3">
+            {navigation.map(item => <li key={item.href}><NavLink item={item} active={pathname===item.href||(item.href==="/experience"&&pathname.startsWith("/projects/"))} reduceMotion={reduceMotion}/></li>)}
+          </ul>
+          <ThemeToggle />
+        </nav>
       </header>
-      <nav aria-label="Mobile navigation" className="frost-surface fixed inset-x-3 bottom-[calc(.625rem+env(safe-area-inset-bottom))] z-40 rounded-[24px] sm:hidden">
-        <ul className="grid grid-cols-4 gap-1 p-1.5">
-          {navigation.map((item) => <li key={item.href} className="min-w-0"><NavLink item={item} active={pathname === item.href} mobile reduceMotion={reduceMotion} /></li>)}
+      <nav aria-label="Mobile navigation" className="mobile-site-nav sm:hidden">
+        <ul className="grid grid-cols-4 portfolio-shell">
+          {navigation.map(item => <li key={item.href} className="min-w-0"><NavLink item={item} active={pathname===item.href||(item.href==="/experience"&&pathname.startsWith("/projects/"))} mobile reduceMotion={reduceMotion}/></li>)}
         </ul>
       </nav>
     </>

@@ -106,6 +106,10 @@ export function projectAnchor(project) {
   return `project-${project.slug ?? project.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
+export function projectPath(project) {
+  return `/projects/${projectAnchor(project).slice("project-".length)}`;
+}
+
 export const projects = [
   {
     title: "Sliver",

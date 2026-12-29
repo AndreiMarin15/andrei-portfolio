@@ -1,4 +1,3 @@
-import { GradientBackground } from "@/components/GradientBackground";
 import { SectionNav } from "@/components/SectionNav";
 import { ExperienceTimeline } from "@/components/templates/ExperienceTimeline";
 import { ProjectGrid } from "@/components/templates/ProjectGrid";
@@ -6,12 +5,11 @@ import { SkillsSection } from "@/components/templates/SkillsSection";
 
 export default function ExperiencePage() {
   return (
-    <section className="relative isolate min-h-screen px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
-      <GradientBackground />
-      <div className="mx-auto max-w-5xl">
-        <header className="mb-5 sm:mb-7">
-          <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">My Work</h1>
-          <p className="mt-2 text-muted-foreground">Projects, experience, and the tools I use daily.</p>
+    <section className="portfolio-shell py-10 sm:py-16 min-h-[70vh]">
+      <div>
+        <header className="mb-6 sm:mb-9">
+          <h1 className="display-title">Work</h1>
+          <p className="mt-3 text-muted-foreground leading-relaxed">A record of projects I&apos;ve built and teams I&apos;ve worked with.</p>
         </header>
         <SectionNav
           projects={<ProjectGrid />}

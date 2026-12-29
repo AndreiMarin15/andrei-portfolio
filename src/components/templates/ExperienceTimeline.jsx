@@ -3,7 +3,7 @@ import { experiences } from "@/lib/data";
 function ExperienceGroup({ title, entries, primary = false }) {
   return (
     <section aria-label={title}>
-      <h2 className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">{title}</h2>
+      <h2 className="mb-3 text-lg font-semibold tracking-tight">{title}</h2>
       <ul className="divide-y divide-border border-y border-border">
         {entries.map((exp) => (
           <li key={`${exp.company}-${exp.position}`} className="py-4 sm:py-5">

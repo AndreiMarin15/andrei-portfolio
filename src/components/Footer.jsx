@@ -1,21 +1,14 @@
 import { personalInfo } from "@/lib/data";
+import { ArrowUpRight } from "lucide-react";
 
 export function Footer() {
-  const currentYear = new Date().getFullYear();
-
   return (
-    <footer className="border-t border-border/40 bg-background/50 backdrop-blur-sm">
-      <div className="mx-auto max-w-5xl px-6 py-8 lg:px-8">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-muted-foreground">
-            © {currentYear} {personalInfo.name}. Built with Next.js & Tailwind.
-          </p>
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-primary" />
-            </span>
-            Open to collaboration
-          </div>
+    <footer className="border-t border-border">
+      <div className="portfolio-shell flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-6">
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} {personalInfo.name}.</p>
+        <div className="flex flex-wrap gap-x-5">
+          <a href={personalInfo.socials[0].url} target="_blank" rel="noopener noreferrer" className="text-action">GitHub <ArrowUpRight aria-hidden="true" size={14}/></a>
+          <a href={`mailto:${personalInfo.email}`} className="text-action">Email <ArrowUpRight aria-hidden="true" size={14}/></a>
         </div>
       </div>
     </footer>

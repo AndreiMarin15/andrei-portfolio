@@ -1,4 +1,4 @@
-import { Inter } from "next/font/google";
+import { Inter, Manrope } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "./navbar";
 import { Analytics } from "@vercel/analytics/react";
@@ -8,7 +8,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata = {
   title: {
@@ -18,6 +19,7 @@ export const metadata = {
   description:
     "Product-minded software engineer building web, native mobile, and fintech products. Creator of Sliver for Galaxy Z Flip.",
   metadataBase: new URL("https://andreimar.in"),
+  icons: { icon: [{url:"/icon.svg", type:"image/svg+xml"}] },
   openGraph: {
     title: "Andrei Marin — Software Engineer",
     description:
@@ -32,15 +34,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning className="overflow-x-clip">
-      <head>
-        <link
-          rel="preconnect"
-          href="https://skillicons.dev"
-          crossOrigin="anonymous"
-        />
-        <link rel="dns-prefetch" href="https://skillicons.dev" />
-      </head>
-      <body className={`${inter.variable} font-sans`}>
+      <body className={`${inter.variable} ${manrope.variable} font-sans`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -48,9 +42,10 @@ export default function RootLayout({ children }) {
           disableTransitionOnChange
         >
           <BackToTop />
-          <div className="relative min-h-screen flex flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:pb-0">
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <div className="relative min-h-screen flex flex-col pb-[calc(4.5rem+env(safe-area-inset-bottom))] sm:pb-0">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main-content" className="flex-1">{children}</main>
             <Footer />
           </div>
           <Toaster />

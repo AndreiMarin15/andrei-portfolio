@@ -17,13 +17,13 @@ export function ProjectDetailsDialog({ project }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" aria-label={`Project details: ${project.title}`} className="my-2 flex self-start items-center min-h-11 gap-1.5 rounded-lg px-3 -ml-3 text-sm font-semibold text-primary hover:bg-secondary transition-colors motion-safe:active:scale-[.98]">
+        <button type="button" aria-label={`Project details: ${project.title}`} className="my-1 text-action self-start font-semibold text-primary">
           Project details <ArrowUpRight aria-hidden="true" className="size-4" />
         </button>
       </DialogTrigger>
       <DialogContent className="w-full sm:w-[calc(100%-2rem)] max-w-xl max-h-[88dvh] overflow-y-auto overscroll-contain p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:p-7 rounded-t-[28px] sm:rounded-[24px] top-auto bottom-0 left-0 translate-x-0 translate-y-0 sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:-translate-x-1/2 sm:-translate-y-1/2 data-[state=open]:slide-in-from-bottom-5 data-[state=closed]:slide-out-to-bottom-5 data-[state=open]:slide-in-from-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:slide-out-to-left-0 data-[state=closed]:slide-out-to-top-0">
         <header className="pr-12">
-          <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-3">Project overview · {project.year}</p>
+          <p className="text-xs font-medium text-muted-foreground mb-3">Project overview · {project.year}</p>
           <DialogTitle className="text-2xl leading-tight tracking-tight">{project.title}</DialogTitle>
           <DialogDescription className="mt-2">{project.role}</DialogDescription>
         </header>

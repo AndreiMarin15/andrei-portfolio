@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Download, Mail } from "lucide-react";
-import { experiences, personalInfo, projects, projectAnchor } from "@/lib/data";
+import { experiences, personalInfo, projects, projectPath } from "@/lib/data";
 
 export const metadata = {
   title: "Impact",
@@ -61,30 +61,27 @@ const skillGroups = [
 
 function projectLink(name) {
   const project = projects.find((entry) => entry.title === name);
-  return project ? `/experience#${projectAnchor(project)}` : "/experience#projects";
+  return project ? projectPath(project) : "/experience#projects";
 }
 
 export default function ImpactPage() {
   const work = experiences.filter((entry) => entry.type === "work");
   return (
-    <section className="px-6 pt-28 pb-16 sm:pt-36 lg:px-8">
-      <div className="mx-auto max-w-5xl">
+    <section className="portfolio-shell py-10 sm:py-16">
+      <div className="w-full">
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-7 border-b border-border pb-10">
           <div className="max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-wider text-primary">Engineering impact</p>
-            <h1 className="mt-4 text-4xl sm:text-5xl font-semibold tracking-[-0.04em] leading-[1.1]">Building products that make work simpler.</h1>
+            <h1 className="display-title">Engineering impact</h1>
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-muted-foreground">
               I&apos;m Andrei Marin, a Software Engineer II in the Philippines. I build across native iOS and Android, web applications and backend services, with a focus on taking ownership of a product from problem to production.
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              {["Fintech", "Native mobile", "Full stack", "Product ownership"].map((item) => <span key={item} className="rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">{item}</span>)}
-            </div>
+
           </div>
           <div className="flex flex-wrap md:flex-col gap-2">
-            <a href="/assets/files/Andrei_Marin_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 justify-center items-center gap-2 rounded-full bg-primary text-primary-foreground px-5 py-3 text-sm font-semibold hover:bg-primary/90">
+            <a href="/assets/files/Andrei_Marin_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 justify-center items-center gap-2 text-action font-semibold">
               <Download className="size-4" aria-hidden="true" /> Résumé (PDF)
             </a>
-            <Link href="/contact" className="inline-flex min-h-11 justify-center items-center gap-2 rounded-full bg-card border border-border px-5 py-3 text-sm font-medium hover:bg-secondary">
+            <Link href="/contact" className="inline-flex min-h-11 justify-center items-center gap-2 text-action font-medium">
               <Mail className="size-4" aria-hidden="true" /> Contact me
             </Link>
           </div>
@@ -101,14 +98,13 @@ export default function ImpactPage() {
         </div>
 
         <section className="py-12" aria-labelledby="evidence-title">
-          <p className="text-sm font-semibold uppercase tracking-wider text-primary">Capability → proof</p>
-          <h2 id="evidence-title" className="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight">What I can own.</h2>
-          <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">Concrete examples from shipped professional and independent work, not just a list of frameworks.</p>
+          <h2 id="evidence-title" className="section-heading">Work in practice</h2>
+          <p className="mt-3 max-w-2xl text-muted-foreground leading-relaxed">What I contributed to shipped projects.</p>
           <div className="mt-6 divide-y divide-border border-y border-border">
             {evidence.map((item, index) => (
               <article key={item.title} className="grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] py-6">
                 <div className="flex gap-3">
-                  <span aria-hidden="true" className="pt-1 shrink-0 text-xs tabular-nums font-mono text-primary">{String(index + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true" className="pt-1 shrink-0 text-xs tabular-nums text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="text-lg font-semibold tracking-tight">{item.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.detail}</p>
@@ -117,7 +113,7 @@ export default function ImpactPage() {
                 <ul className="space-y-1">
                   {item.examples.map((example) => (
                     <li key={example.project}>
-                      <Link href={projectLink(example.project)} className="group flex items-center justify-between gap-4 rounded-lg px-3 py-3 hover:bg-card border border-transparent hover:border-border transition-colors">
+                      <Link href={projectLink(example.project)} className="group flex items-center justify-between gap-4 py-3 hover:text-primary transition-colors">
                         <div className="min-w-0">
                           <p className="font-medium text-sm text-foreground group-hover:text-primary">{example.title}</p>
                           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{example.contribution}</p>

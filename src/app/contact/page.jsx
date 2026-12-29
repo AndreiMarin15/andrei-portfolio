@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/components/ui/use-toast";
-import { GradientBackground } from "@/components/GradientBackground";
 import { personalInfo } from "@/lib/data";
 
 export default function ContactPage() {
@@ -49,31 +48,29 @@ export default function ContactPage() {
   };
 
   return (
-    <section className="relative isolate min-h-screen flex items-center justify-center px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
-      <GradientBackground />
-
-      <div className="w-full max-w-xl">
+    <section className="portfolio-shell py-10 sm:py-16 min-h-[70vh]">
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)] md:gap-16">
         {/* Header */}
         <div
-          className="text-center mb-10"
+          className="min-w-0"
         >
-          <h1 className="text-3xl font-bold text-foreground sm:text-4xl">
-            Let&apos;s Work Together
+          <h1 className="display-title">
+            Get in touch.
           </h1>
-          <p className="mt-3 text-muted-foreground max-w-md mx-auto">
-            Have a project, idea, or opportunity? Drop me a message and I&apos;ll
-            get back to you within 24 hours.
+          <p className="mt-5 text-muted-foreground leading-relaxed max-w-md">
+            If you have a project in mind, or just want to say hello, send me a message.
           </p>
+          <a href={`mailto:${personalInfo.email}`} className="text-action mt-3 break-all">{personalInfo.email}</a>
         </div>
 
-        {/* Form Card */}
+        {/* Contact form */}
         <div
         >
-          <div className="rounded-2xl border border-border/60 bg-card/50 backdrop-blur-xl p-5 sm:p-8 shadow-sm">
+          <div className="border-t border-border pt-5">
             <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="from_name" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor="from_name" className="text-sm font-medium text-foreground">
                     Name
                   </Label>
                   <Input
@@ -86,7 +83,7 @@ export default function ContactPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="from_email" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  <Label htmlFor="from_email" className="text-sm font-medium text-foreground">
                     Email
                   </Label>
                   <Input
@@ -101,7 +98,7 @@ export default function ContactPage() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="message" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                <Label htmlFor="message" className="text-sm font-medium text-foreground">
                   Message
                 </Label>
                 <Textarea
@@ -118,7 +115,7 @@ export default function ContactPage() {
               <Button
                 type="submit"
                 disabled={isSending}
-                className="w-full min-h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-all disabled:opacity-50"
+                className="w-full sm:w-auto min-h-11 bg-primary hover:bg-primary/90 text-primary-foreground font-medium transition-colors disabled:opacity-50"
               >
                 {isSending ? (
                   <span className="flex items-center gap-2">
@@ -143,12 +140,12 @@ export default function ContactPage() {
 
         {/* Alternative contact */}
         <div
-          className="mt-8 text-center"
+          className="text-left md:col-start-2"
         >
           <p className="text-sm text-muted-foreground mb-3">
             Or find me on
           </p>
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center gap-2">
             {personalInfo.socials.map((social) => (
               <SocialIcon
                 key={social.label}

@@ -4,7 +4,7 @@ export const projectDetails = {
   Sliver: {
     problem: "The Galaxy Z Flip cover screen is useful for quick interactions, but I wanted faster access to my apps without replacing my preferred inner-screen launcher.",
     contribution: "I created and iterate on Sliver as an independent Android product, designing the cover experience and implementing Favorites, alphabet scrubbing, configurable clocks, themes and Now Bar.",
-    technical: "Native Android and Java underpin the launcher. App Widgets and RemoteViews support the optional widget experience alongside the direct-cover experience.",
+    technical: "Sliver uses native Android and Java. Direct Cover is an opt-in display-specific experience; App Widgets and RemoteViews support the alternative Samsung cover-widget route. The inner-screen launcher is independent. Samsung's cover-display restrictions determine which third-party apps can open while the phone is folded.",
     outcome: "An open-source project with public releases that I use and refine on my own phone.",
   },
   "Starpay App": {
