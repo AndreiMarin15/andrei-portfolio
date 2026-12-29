@@ -116,7 +116,7 @@ export const projects = [
     slug: "sliver",
     description:
       "An open-source, native Android cover-screen launcher for the Galaxy Z Flip. Designed around one-handed app access with Favorites, A–Z navigation, customizable clocks and themes, while leaving the inner-screen launcher untouched. Built and iterated as a real daily-use product.",
-    summary: "A one-handed Android launcher built for the Galaxy Z Flip cover screen, without replacing the inner launcher.",
+    summary: "Open-source Android launcher for the Galaxy Z Flip cover screen, with one-handed app access, A–Z navigation and customizable clocks and themes",
     role: "Creator · Android Developer & Product Designer",
     image: sliver,
     lightImage: sliverLight,
@@ -132,6 +132,7 @@ export const projects = [
     title: "Starpay Website (Revamp)",
     description:
       "Rebuilt the Starpay corporate website from scratch in Next.js, replacing the legacy WordPress site. The rebuild replaced the legacy CMS with a maintainable modern web stack, with lower hosting and maintenance overhead.",
+    summary: "Starpay corporate website rebuilt in Next.js, replacing the older WordPress site",
     role: "Fullstack Engineer",
     image: newSpWebsite,
     technologies: ["Next.js", "React", "Tailwind CSS", "Vercel"],
@@ -143,6 +144,7 @@ export const projects = [
   {
   title: "Planning Poker",
   description: "Real-time agile estimation tool for sprint planning — teams join a room, vote on story points simultaneously, and reveal results together with live sync across all participants.",
+    summary: "Real-time sprint estimation tool where teammates vote privately and reveal their story points together",
   role: "Lead Developer",
   image: planningPoker,
   technologies: ["Next.js", "React", "TypeScript", "Zustand", "Ably", "Upstash Redis", "Tailwind CSS"],
@@ -155,7 +157,7 @@ export const projects = [
     title: "Starpay App",
     description:
       "Contributed to the native iOS and Android wallet apps, building and refining everyday transaction flows and account experiences across Swift and Kotlin.",
-    summary: "Native iOS and Android wallet development, focused on payments, transactions and everyday account experiences.",
+    summary: "Contributed to the native iOS and Android wallet apps, focusing on payments, transaction flows and account experiences",
     role: "Software Engineer II · Mobile",
     image: starpayapp,
     imagePresentation: "phone",
@@ -170,6 +172,7 @@ export const projects = [
     title: "OnYou (with Tolstoy)",
     description:
       "AI-driven personal recommendations and digital wardrobe management product. Contributed to frontend and backend development, API integration, and UX enhancements.",
+    summary: "AI-powered personal recommendations and digital wardrobe management",
     role: "Fullstack Engineer",
     image: onyou,
     technologies: ["React", "Node.js", "Cube Cloud", "AWS"],
@@ -181,7 +184,7 @@ export const projects = [
   {
   title: "STEP (Starpay Ticketing and Endorsement Platform)",
   description: "Enterprise approval workflow platform replacing paper requests with multi-level approval chains, role-based access, and real-time notifications.",
-  summary: "Built an enterprise approval workflow platform to replace paper requests with digital, multi-level approvals.",
+    summary: "Digital request and approval platform with multi-level approvals, role-based access and live notifications",
   role: "Lead / Full-Stack Developer",
   image: step,
   imageAlt: "STEP request management dashboard recreated with entirely fictional sample data",
@@ -197,7 +200,7 @@ export const projects = [
     slug: "space",
     description:
       "Took end-to-end ownership of a company-wide asset and inventory management platform. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
-    summary: "Owned the end-to-end development of an enterprise asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup.",
+    summary: "Enterprise asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup",
     role: "Lead / Full-Stack Developer",
     image: space,
     imageAlt: "SPACE asset management dashboard recreated with entirely fictional sample data",
@@ -212,6 +215,7 @@ export const projects = [
     title: "Endotracker",
     description:
       "An EHR system designed for Endocrinologists in the Philippines. Features data sharing, health monitoring, doctor referrals, and FHIR interoperability.",
+    summary: "Electronic health record system for endocrinologists in the Philippines, with health monitoring, referrals and FHIR-based record sharing",
     role: "Fullstack Developer",
     image: endotracker,
     technologies: ["Next.js", "Supabase", "FHIR", "Vercel"],
@@ -224,6 +228,7 @@ export const projects = [
     title: "Heart Disease Risk Prediction",
     description:
       "Predicts heart disease risk using Gemini API with the Framingham Heart Study prompt. Helps users become more aware of health risks.",
+    summary: "Health awareness project exploring heart disease risk estimates using Gemini and the Framingham Heart Study",
     role: "Fullstack Developer",
     image: diabetes,
     technologies: ["Next.js", "Gemini", "TypeScript"],
@@ -236,6 +241,7 @@ export const projects = [
     title: "Starpay Website (WordPress)",
     description:
       "The original Starpay Corp corporate website built on WordPress, later replaced by the Next.js revamp.",
+    summary: "Original Starpay corporate website built on WordPress",
     role: "Fullstack Engineer",
     image: starpay,
     technologies: ["WordPress"],
@@ -248,6 +254,7 @@ export const projects = [
     title: "Demolay ManSys",
     description:
       "Management system for a client organization — handles members, events, and organizational operations.",
+    summary: "Management system for an organization’s members, events and day-to-day operations",
     role: "Fullstack Developer",
     image: demolay,
     technologies: ["React", "Node.js", "MongoDB"],
@@ -260,6 +267,7 @@ export const projects = [
     title: "DLSU Study Bud",
     description:
       "Mobile app helping students manage their time and tasks, built with Kotlin and Firebase.",
+    summary: "Mobile app for students to manage their time and tasks",
     role: "Backend Developer",
     image: studybud,
     technologies: ["Kotlin", "Firebase Firestore", "Firebase Auth"],
@@ -272,6 +280,7 @@ export const projects = [
     title: "UXSOC-Taft Website",
     description:
       "Organization introduction website with application functionality for DLSU and CSB students.",
+    summary: "Website for DLSU and CSB students to discover the User Experience Society and apply to join",
     role: "Fullstack Developer",
     image: uxsoc,
     technologies: ["Next.js", "Notion API"],
@@ -284,6 +293,7 @@ export const projects = [
     title: "Restaurant Inventory Management",
     description:
       "Full-stack inventory system for restaurant operations — manages inventory, sales, and tracking.",
+    summary: "Inventory and sales tracking system for restaurant operations",
     role: "Backend Developer",
     image: inventorymanagement,
     technologies: ["Handlebars", "MongoDB", "Node.js", "Express"],
@@ -296,6 +306,7 @@ export const projects = [
     title: "DLSU Organization Hub",
     description:
       "Social media platform for DLSU Organizations — connecting students with orgs, announcements, and events.",
+    summary: "Campus social platform connecting DLSU students with organizations, announcements and events",
     role: "Backend Developer",
     image: dlsuorghub,
     technologies: ["Handlebars", "MongoDB", "Node.js", "Express"],
