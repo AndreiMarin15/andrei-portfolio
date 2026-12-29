@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FeaturedPreview } from "@/components/FeaturedPreview";
 import { personalInfo } from "@/lib/data";
 
@@ -12,17 +12,16 @@ export default function Home() {
       <section className="home-intro" aria-labelledby="intro-title">
         <div className="min-w-0">
           <p className="intro-byline">Software Engineer <span aria-hidden="true">·</span> Philippines</p>
-          <h1 id="intro-title" className="display-title mt-5 sm:mt-6">Andrei Marin<span className="type-accent">.</span></h1>
-          <p className="signature-line">Curious by nature. Builder by choice.</p>
+          <h1 id="intro-title" className="display-title mt-5 sm:mt-6">Andrei Marin</h1>
           <p className="intro-copy">
-            I build web applications and native iOS and Android apps. At{" "}
-            <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="inline-link">Starpay</a>,
-            I work on fintech products and enterprise tools. In my own time, I built{" "}
-            <Link href="/projects/sliver" className="inline-link">Sliver</Link> because I wanted a better cover-screen experience on my phone.
+            I work on web, iOS and Android apps at{" "}
+            <a href="https://starpay.com.ph" target="_blank" rel="noopener noreferrer" className="inline-link">Starpay</a>.
+            Outside work, I maintain{" "}
+            <Link href="/projects/sliver" className="inline-link">Sliver</Link>, a launcher for the Galaxy Z Flip cover screen.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
-            <Link href="#selected-work" className="text-action font-semibold">Explore my work <ArrowDown aria-hidden="true" size={16} /></Link>
-            <a href={resume} target="_blank" rel="noopener noreferrer" className="text-action">Résumé <ArrowUpRight aria-hidden="true" size={15} /></a>
+            <Link href="#selected-work" className="text-action font-semibold">Projects <ArrowDown aria-hidden="true" size={16} /></Link>
+            <a href={resume} target="_blank" rel="noopener noreferrer" className="text-action">Resume <ArrowUpRight aria-hidden="true" size={15} /></a>
             <a href={personalInfo.socials[0].url} target="_blank" rel="noopener noreferrer" className="text-action">GitHub <ArrowUpRight aria-hidden="true" size={15}/></a>
             <a href={personalInfo.socials[1].url} target="_blank" rel="noopener noreferrer" className="text-action">LinkedIn <ArrowUpRight aria-hidden="true" size={15}/></a>
           </div>
@@ -40,29 +39,10 @@ export default function Home() {
 
       <FeaturedPreview />
 
-      <section aria-labelledby="now-title" className="editorial-section grid gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)] md:gap-14">
-        <h2 id="now-title" className="section-heading">What I do now</h2>
-        <div>
-          <dl className="divide-y divide-border">
-            {[
-              ["At work", "Software Engineer II at Starpay. Native mobile, full-stack web and enterprise platforms."],
-              ["On the side", "Building and maintaining Sliver, an open-source Android launcher."],
-              ["Exploring", "System design, Go and AI-assisted software engineering."],
-            ].map(([label, value]) => (
-              <div key={label} className="grid sm:grid-cols-[7rem_1fr] gap-1 sm:gap-5 py-4 first:pt-0">
-                <dt className="font-medium text-foreground">{label}</dt>
-                <dd className="text-muted-foreground leading-relaxed">{value}</dd>
-              </div>
-            ))}
-          </dl>
-          <Link href="/impact" className="mt-4 text-action font-semibold">More about my engineering work <ArrowRight size={16} aria-hidden="true" /></Link>
-        </div>
-      </section>
-
       <section className="editorial-section flex flex-col md:flex-row justify-between md:items-end gap-5">
         <div>
-          <h2 className="section-heading">Let&apos;s get in touch.</h2>
-          <p className="mt-3 text-muted-foreground">For collaborations, questions, or just a conversation.</p>
+          <h2 className="section-heading">Get in touch</h2>
+          <p className="mt-3 text-muted-foreground">Email or find me on GitHub and LinkedIn.</p>
         </div>
         <div className="flex flex-wrap gap-x-6 gap-y-1">
           <Link className="text-action font-semibold" href="/contact">Contact <ArrowUpRight size={15} aria-hidden="true"/></Link>
