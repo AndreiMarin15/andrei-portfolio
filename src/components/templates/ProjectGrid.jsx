@@ -13,7 +13,8 @@ function ProjectCard({ project }) {
   const [previewLoaded, setPreviewLoaded] = useState(false);
   const [previewError, setPreviewError] = useState(false);
   const descriptionId = useId();
-  const isLong = project.description.length > 180;
+  const description = project.summary ?? project.description;
+  const isLong = description.length > 180;
 
   return (
     <article id={projectAnchor(project)}
@@ -74,14 +75,12 @@ function ProjectCard({ project }) {
           </span>
         </div>
 
-        <p className="mb-3 text-sm font-medium text-muted-foreground">{project.role}</p>
-
         <p id={descriptionId}
           className={`text-sm text-muted-foreground leading-relaxed mb-1 ${
             !isExpanded && isLong && !project.featured ? "line-clamp-3" : ""
           }`}
         >
-          {project.description}
+          {description}
         </p>
         {isLong && !project.featured && (
           <button
@@ -94,6 +93,7 @@ function ProjectCard({ project }) {
             {isExpanded ? "← Show less" : "Read more →"}
           </button>
         )}
+        <p className="mt-2 mb-1 text-sm font-medium text-foreground">{project.role}</p>
         <Link href={projectPath(project)} className="text-action self-start font-semibold mt-1" aria-label={`Read ${project.title} ${project.featured ? "case study" : "overview"}`}>
           {project.featured ? "Read case study" : "Project overview"} <ArrowRight size={15} aria-hidden="true"/>
         </Link>
