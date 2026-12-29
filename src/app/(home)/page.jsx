@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { FeaturedPreview } from "@/components/FeaturedPreview";
-import { JourneyArtwork } from "@/components/JourneyArtwork";
 import { personalInfo } from "@/lib/data";
 
 const resume = "/assets/files/Andrei_Marin_Resume.pdf";
@@ -40,18 +39,6 @@ export default function Home() {
       </section>
 
       <FeaturedPreview />
-
-      <section aria-labelledby="about-story" className="editorial-section grid gap-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)] md:gap-14 items-start">
-        <div>
-          <h2 id="about-story" className="section-heading">Get to know me</h2>
-          <JourneyArtwork />
-        </div>
-        <div className="space-y-5 text-[1.025rem] leading-[1.75] text-muted-foreground">
-          <p>There was a time when I thought studying at De La Salle University was out of reach. I hadn’t passed the entrance exams of the Big Four, but DLSU gave me another chance. I made the most of it, finding my way through Information Systems, student leadership, and my first experiences as a developer. Graduating with Honorable Mention meant a great deal to me because I knew how uncertain the beginning had been.</p>
-          <p>I started my professional journey before graduating, and it hasn’t always been a straight path. I’ve had moments of doubt, made mistakes, and learned from people who challenged me and believed in me. At Starpay, what began with web development grew into native mobile, backend engineering, and eventually the opportunity to own products like STEP and SPACE. I’m still surprised by how much can change when you’re willing to learn, even before you feel ready.</p>
-          <p>Outside work, I build for the same reason I started: curiosity. Sliver came from wanting a better experience on my own phone, exploring what was available, and trying something different. Looking back, the moments that shaped me most were often the ones that didn’t go according to plan. I’m thankful they led me here, and excited to see where that curiosity takes me next.</p>
-        </div>
-      </section>
 
       <section aria-labelledby="now-title" className="editorial-section grid gap-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.85fr)] md:gap-14">
         <h2 id="now-title" className="section-heading">What I do now</h2>
