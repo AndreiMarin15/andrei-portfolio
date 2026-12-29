@@ -24,7 +24,7 @@ function subscribe(callback) {
 const getHash = () => window.location.hash;
 const serverHash = () => "";
 
-export function SectionNav({ projects, experience, skills }) {
+export function SectionNav({ projects, experience, skills, archiveAnchors = [] }) {
   const hash = useSyncExternalStore(subscribe, getHash, serverHash);
   const reduceMotion = useReducedMotion();
   const active = hash === "#experience" ? "experience" : hash === "#skills" ? "skills" : "projects";
@@ -34,6 +34,10 @@ export function SectionNav({ projects, experience, skills }) {
     // Old shared project links still land on the exact card, even if a
     // different tab had been selected. Normal tab selection never scrolls.
     if (!hash.startsWith("#project-")) return;
+    if (archiveAnchors.includes(hash.slice(1))) {
+      window.location.replace(`/archive${hash}`);
+      return;
+    }
     let second;
     const first = requestAnimationFrame(() => {
       second = requestAnimationFrame(() => {
@@ -41,7 +45,7 @@ export function SectionNav({ projects, experience, skills }) {
       });
     });
     return () => {cancelAnimationFrame(first); if (second) cancelAnimationFrame(second);};
-  }, [hash]);
+  }, [hash, archiveAnchors]);
 
   function select(id) {
     if (id === active) return;

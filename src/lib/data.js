@@ -110,6 +110,24 @@ export function projectPath(project) {
   return `/projects/${projectAnchor(project).slice("project-".length)}`;
 }
 
+// Keep the public Work view focused on recent, representative work.
+export const curatedProjectTitles = [
+  "Sliver",
+  "Starpay App",
+  "Starpay Website (Revamp)",
+  "STEP (Starpay Ticketing and Endorsement Platform)",
+  "SPACE",
+  "OnYou (with Tolstoy)",
+];
+
+export function isCuratedProject(project) {
+  return curatedProjectTitles.includes(project.title);
+}
+
+export function projectIndexPath(project) {
+  return `${isCuratedProject(project) ? "/experience" : "/archive"}#${projectAnchor(project)}`;
+}
+
 export const projects = [
   {
     title: "Sliver",

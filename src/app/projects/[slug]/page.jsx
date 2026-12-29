@@ -5,7 +5,7 @@ import { ProjectImage } from "@/components/ProjectImage";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { Monogram } from "@/components/Monogram";
 import { SliverInteraction } from "@/components/SliverInteraction";
-import { projects, projectAnchor, projectPath } from "@/lib/data";
+import { projects, projectAnchor, projectPath, isCuratedProject, projectIndexPath, curatedProjectTitles } from "@/lib/data";
 import { projectDetails } from "@/lib/project-details";
 
 const sectionLabels = [["problem","The problem"],["contribution","My contribution"],["technical","Technical approach"],["outcome","Result and scope"]];
@@ -64,12 +64,15 @@ export default async function ProjectPage({params}) {
   if(!project) notFound();
   const details = projectDetails[project.title];
   const flow = flows[project.title];
-  const previous = projects[projects.indexOf(project)-1];
-  const next = projects[(projects.indexOf(project)+1)%projects.length];
+  const curated = isCuratedProject(project);
+  const group = curated ? curatedProjectTitles.map(title => projects.find(item => item.title === title)).filter(Boolean) : projects.filter(item => !isCuratedProject(item)).sort((a,b) => Number(b.year) - Number(a.year));
+  const index = group.indexOf(project);
+  const previous = group[index-1];
+  const next = group[(index+1)%group.length];
   const shortTitle = project.title.startsWith("STEP (") ? "STEP" : project.title;
   return (
     <article className="portfolio-shell py-8 sm:py-12">
-      <Link href={`/experience#${projectAnchor(project)}`} className="text-action text-muted-foreground"><ArrowLeft size={16} aria-hidden="true"/> All work</Link>
+      <Link href={projectIndexPath(project)} className="text-action text-muted-foreground"><ArrowLeft size={16} aria-hidden="true"/> {curated ? "All work" : "Project archive"}</Link>
       <header className="case-header">
         <div>
           <p className="case-meta">{project.role} <span aria-hidden="true">·</span> {project.year}</p>

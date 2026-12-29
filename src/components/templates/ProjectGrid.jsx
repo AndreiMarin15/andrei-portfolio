@@ -3,7 +3,7 @@
 import { ProjectImage } from "@/components/ProjectImage";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { projects, projectAnchor, projectPath } from "@/lib/data";
+import { projects, projectAnchor, projectPath, curatedProjectTitles, isCuratedProject } from "@/lib/data";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Download, Maximize2, ArrowRight } from "lucide-react";
 import { PhoneMockup } from "@/components/PhoneMockup";
@@ -173,13 +173,12 @@ function matchesProject(project, filter) {
   return true;
 }
 
-export function ProjectGrid() {
+export function ProjectGrid({ archiveOnly = false }) {
   const [filter, setFilter] = useState("all");
-  const priority = ["Sliver", "Starpay App", "STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"];
-  const rank = (p) => priority.includes(p.title) ? priority.indexOf(p.title) : priority.length;
-  const filtered = projects.filter((p) => matchesProject(p, filter));
-  const featured = filtered.filter((p) => p.featured).sort((a, b) => rank(a) - rank(b));
-  const other = filtered.filter((p) => !p.featured);
+  const entries = archiveOnly
+    ? projects.filter(project => !isCuratedProject(project)).sort((a,b) => Number(b.year) - Number(a.year))
+    : curatedProjectTitles.map(title => projects.find(project => project.title === title)).filter(Boolean);
+  const filtered = archiveOnly ? entries : entries.filter(project => matchesProject(project, filter));
 
   useEffect(() => {
     const restoreForAnchor = () => {
@@ -191,30 +190,28 @@ export function ProjectGrid() {
 
   return (
     <div>
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-1">
-        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter projects">
-          {projectFilters.map((item) => (
-            <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative inline-flex min-h-11 items-center justify-center px-2.5 sm:px-3 text-sm transition-colors border-b-2 ${filter === item.id ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
-              {item.label}
-            </button>
-          ))}
+      {!archiveOnly && (
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-1">
+          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter projects">
+            {projectFilters.map((item) => (
+              <button type="button" key={item.id} aria-pressed={filter === item.id} onClick={() => setFilter(item.id)} className={`relative inline-flex min-h-11 items-center justify-center px-2.5 sm:px-3 text-sm transition-colors border-b-2 ${filter === item.id ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
         </div>
-        <p className="text-xs text-muted-foreground tabular-nums" aria-live="polite">{filtered.length} {filtered.length === 1 ? "project" : "projects"}</p>
+      )}
+      <div className={`divide-y divide-border border-y border-border ${archiveOnly ? "archive-secondary" : ""}`}>
+        {filtered.map(project => <ProjectCard key={project.title} project={project} />)}
       </div>
-
-      {featured.length > 0 && <div className="mb-10 sm:mb-12">
-        <h2 className="section-heading mb-4">Featured projects</h2>
-        <div className="divide-y divide-border border-y border-border">
-          {featured.map((project) => <ProjectCard key={project.title} project={project} />)}
+      {filtered.length === 0 && !archiveOnly && <p className="p-6 text-center text-muted-foreground">No matching projects. <button type="button" className="text-primary underline min-h-11" onClick={() => setFilter("all")}>Show all selected projects</button>.</p>}
+      {!archiveOnly && (
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+          <p className="text-sm text-muted-foreground">Earlier projects and experiments</p>
+          <Link href="/archive" className="text-action font-medium">Project archive <ArrowRight size={15} aria-hidden="true" /></Link>
         </div>
-      </div>}
-      {other.length > 0 && <div>
-        <h2 className="section-heading mb-4">Archive</h2>
-        <div className="divide-y divide-border border-y border-border archive-secondary">
-          {other.map((project) => <ProjectCard key={project.title} project={project} />)}
-        </div>
-      </div>}
-      {filtered.length === 0 && <p className="rounded-2xl p-8 border border-border text-center text-muted-foreground">No matching projects. <button type="button" className="text-primary underline min-h-11" onClick={() => setFilter("all")}>Show all projects</button>.</p>}
+      )}
     </div>
   );
 }

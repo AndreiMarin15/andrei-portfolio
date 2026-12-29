@@ -17,7 +17,7 @@ export function FeaturedPreview() {
     <section id="selected-work" aria-labelledby="work-heading" className="editorial-section scroll-mt-24">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6">
         <h2 id="work-heading" className="section-heading">Selected work</h2>
-        <Link href="/experience#projects" className="text-action">All projects <ArrowRight aria-hidden="true" size={16} /></Link>
+        <Link href="/experience#projects" className="text-action">More work <ArrowRight aria-hidden="true" size={16} /></Link>
       </div>
       <div className="selected-projects">
         {choices.map((choice,index) => {

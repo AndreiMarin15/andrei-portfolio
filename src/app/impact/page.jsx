@@ -36,7 +36,6 @@ const evidence = [
     detail: "Design maintainable interfaces and integrations, move legacy products forward, and build real-time tools.",
     examples: [
       { title: "Starpay Website", project: "Starpay Website (Revamp)", contribution: "Rebuilt the corporate website from WordPress to Next.js." },
-      { title: "Planning Poker", project: "Planning Poker", contribution: "Real-time sprint estimation with synchronized voting and reveal." },
       { title: "OnYou", project: "OnYou (with Tolstoy)", contribution: "Frontend, backend, product integrations and UX." },
     ],
   },
@@ -46,7 +45,6 @@ const evidence = [
     examples: [
       { title: "STEP", project: "STEP (Starpay Ticketing and Endorsement Platform)", contribution: "End-to-end platform ownership and cross-team implementation." },
       { title: "SPACE", project: "SPACE", contribution: "Cross-team workflow: notifications direct IT and Finance to complete information for new assets." },
-      { title: "Planning Poker", project: "Planning Poker", contribution: "A practical tool for team-based agile estimation." },
     ],
   },
 ];
@@ -161,10 +159,10 @@ export default function ImpactPage() {
         <footer className="border-t border-border pt-8 flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
           <div>
             <h2 className="font-semibold text-lg">Want more context?</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Explore the complete project archive or reach me directly.</p>
+            <p className="mt-1 text-sm text-muted-foreground">Explore my selected work or reach me directly.</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/experience#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4">All projects <ArrowRight className="size-4" aria-hidden="true" /></Link>
+            <Link href="/experience#projects" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4">Selected work <ArrowRight className="size-4" aria-hidden="true" /></Link>
             <a href={personalInfo.socials.find((item) => item.label === "LinkedIn").url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline underline-offset-4">LinkedIn <ArrowUpRight className="size-4" aria-hidden="true" /></a>
           </div>
         </footer>
