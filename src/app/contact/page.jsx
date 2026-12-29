@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { SocialIcon } from "react-social-icons";
 
 import { Button } from "@/components/ui/button";
@@ -19,15 +18,25 @@ export default function ContactPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSending) return;
     setIsSending(true);
 
     try {
-      await emailjs.sendForm(
-        "service_816j5at",
-        "template_475104i",
-        formRef.current,
-        { publicKey: "75B3-vk4q9E9zBau3" }
-      );
+      const formData = new FormData(formRef.current);
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("from_name"),
+          email: formData.get("from_email"),
+          message: formData.get("message"),
+          website: formData.get("website"),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || result.ok !== true) {
+        throw new Error(result.message || "Please email me directly instead.");
+      }
 
       toast({
         title: "Message sent!",
@@ -36,10 +45,9 @@ export default function ContactPage() {
       setMessage("");
       formRef.current?.reset();
     } catch (error) {
-      console.error("EmailJS error:", error);
       toast({
         title: "Failed to send",
-        description: "Something went wrong. Try emailing me directly instead.",
+        description: error instanceof Error ? error.message : "Try emailing me directly instead.",
         variant: "destructive",
       });
     } finally {
@@ -67,7 +75,11 @@ export default function ContactPage() {
         <div
         >
           <div className="border-t border-border pt-5">
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
+            <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" aria-busy={isSending}>
+              <div hidden aria-hidden="true">
+                <label htmlFor="website">Leave this field blank</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="from_name" className="text-sm font-medium text-foreground">
@@ -78,6 +90,9 @@ export default function ContactPage() {
                     name="from_name"
                     type="text"
                     placeholder="Your name"
+                    maxLength={120}
+                    autoComplete="name"
+                    disabled={isSending}
                     required
                     className="min-h-11 text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
@@ -91,6 +106,9 @@ export default function ContactPage() {
                     name="from_email"
                     type="email"
                     placeholder="you@example.com"
+                    maxLength={254}
+                    autoComplete="email"
+                    disabled={isSending}
                     required
                     className="min-h-11 text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20"
                   />
@@ -105,6 +123,8 @@ export default function ContactPage() {
                   id="message"
                   name="message"
                   placeholder="Tell me about your project or idea..."
+                  maxLength={4000}
+                  disabled={isSending}
                   required
                   className="min-h-[140px] text-base sm:text-sm bg-background border-input focus:border-primary focus:ring-primary/20 resize-none"
                   value={message}
