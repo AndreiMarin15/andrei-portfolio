@@ -22,7 +22,7 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-1">
             <Link href="#selected-work" className="text-action font-semibold">Projects <ArrowDown aria-hidden="true" size={16} /></Link>
-            <a href={resume} target="_blank" rel="noopener noreferrer" className="text-action">Resume <ArrowUpRight aria-hidden="true" size={15} /></a>
+            <a href={resume} target="_blank" rel="noopener noreferrer" className="text-action">CV <ArrowUpRight aria-hidden="true" size={15} /></a>
             <a href={personalInfo.socials[0].url} target="_blank" rel="noopener noreferrer" className="text-action">GitHub <ArrowUpRight aria-hidden="true" size={15}/></a>
             <a href={personalInfo.socials[1].url} target="_blank" rel="noopener noreferrer" className="text-action">LinkedIn <ArrowUpRight aria-hidden="true" size={15}/></a>
           </div>
