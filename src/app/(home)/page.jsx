@@ -11,7 +11,7 @@ export default function Home() {
     <div className="portfolio-shell">
       <section className="home-intro" aria-labelledby="intro-title">
         <div className="min-w-0">
-          <p className="intro-byline">Software Engineer II <span aria-hidden="true">·</span> Philippines</p>
+          <p className="intro-byline">Software Engineer <span aria-hidden="true">·</span> Philippines</p>
           <h1 id="intro-title" className="display-title mt-5 sm:mt-6">Andrei Marin<span className="type-accent">.</span></h1>
           <p className="signature-line">Curious by nature. Builder by choice.</p>
           <p className="intro-copy">
