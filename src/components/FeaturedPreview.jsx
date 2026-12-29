@@ -7,6 +7,7 @@ import { projects, projectPath } from "@/lib/data";
 const choices = [
   {title:"Sliver", short:"Sliver", context:"Independent · Android"},
   {title:"Starpay App", short:"Starpay App", context:"Starpay · Native mobile"},
+  {title:"Starpay Website (Revamp)", short:"Starpay Website", context:"Starpay · Web"},
   {title:"STEP (Starpay Ticketing and Endorsement Platform)", short:"STEP", context:"Starpay · Enterprise"},
   {title:"SPACE", short:"SPACE", context:"Starpay · Enterprise"},
 ];
