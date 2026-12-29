@@ -79,7 +79,7 @@ export default function ImpactPage() {
           </div>
           <div className="flex flex-wrap md:flex-col gap-2">
             <a href="/assets/files/Andrei_Marin_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 justify-center items-center gap-2 text-action font-semibold">
-              <Download className="size-4" aria-hidden="true" /> Resume (PDF)
+              <Download className="size-4" aria-hidden="true" /> CV (PDF)
             </a>
             <Link href="/contact" className="inline-flex min-h-11 justify-center items-center gap-2 text-action font-medium">
               <Mail className="size-4" aria-hidden="true" /> Contact me
