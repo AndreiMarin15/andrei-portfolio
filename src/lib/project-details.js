@@ -1,3 +1,5 @@
+import { enterpriseTitles } from "@/lib/data";
+
 // Editorial case studies grounded in the portfolio and Andrei's confirmed project scope.
 // No fabricated outcome metrics or private employer data.
 export const projectDetails = {
@@ -13,15 +15,15 @@ export const projectDetails = {
     technical: "I work across Swift, SwiftUI and UIKit on iOS, and Kotlin, Java and Jetpack Compose on Android, integrating wallet flows such as Instapay with existing product systems.",
     outcome: "Contributions to the production Starpay wallet across iOS and Android, as part of the mobile engineering team.",
   },
-  "STEP (Starpay Ticketing and Endorsement Platform)": {
+  [enterpriseTitles.requests]: {
     problem: "Company-wide paper-based requests needed a digital workflow that makes approvals and request status easier to track.",
-    contribution: "I took end-to-end ownership of the enterprise platform, implementing multi-level approvals, ticket management, role-based access, notifications and request status and SLA views.",
+    contribution: "I built the platform from scratch, including ticket management, multi-level approvals, role-based access, notifications and views for tracking request status and SLAs.",
     technical: "Next.js and shadcn/ui for the web experience; Go, Gin and PostgreSQL for the backend; JWT authentication and WebSockets for access and real-time updates.",
     outcome: "An enterprise platform that replaces paper requests with a digital approval workflow. The portfolio preview is recreated with fictional data.",
   },
-  SPACE: {
+  [enterpriseTitles.assets]: {
     problem: "Asset information spans multiple teams and categories, with IT and Finance responsible for different details.",
-    contribution: "I took end-to-end ownership of SPACE, covering hardware, software and other assets, with role-based access, activity tracking and an asset dashboard.",
+    contribution: "I took end-to-end ownership of the system. I implemented role-based access, activity tracking and a dashboard for hardware, software and other assets.",
     technical: "New asset registrations notify relevant teams to complete their respective information; generated QR codes let employees look up asset details.",
     outcome: "A company-wide asset and inventory platform with coordinated information collection and employee asset lookup. The preview uses fictional data.",
   },

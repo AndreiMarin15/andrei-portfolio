@@ -3,7 +3,7 @@
 import { ProjectImage } from "@/components/ProjectImage";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
-import { projects, projectAnchor, projectPath, curatedProjectTitles, isCuratedProject } from "@/lib/data";
+import { enterpriseTitles, projects, projectAnchor, projectPath, curatedProjectTitles, isCuratedProject } from "@/lib/data";
 import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Download, Maximize2, ArrowRight } from "lucide-react";
 import { PhoneMockup } from "@/components/PhoneMockup";
@@ -164,7 +164,7 @@ const projectFilters = [
 ];
 
 const mobileProjects = new Set(["Sliver", "Starpay App", "DLSU Study Bud"]);
-const enterpriseProjects = new Set(["STEP (Starpay Ticketing and Endorsement Platform)", "SPACE"]);
+const enterpriseProjects = new Set(Object.values(enterpriseTitles));
 
 function matchesProject(project, filter) {
   if (filter === "mobile") return mobileProjects.has(project.title);

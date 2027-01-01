@@ -2,14 +2,14 @@ import { ProjectImage } from "@/components/ProjectImage";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { projects, projectPath } from "@/lib/data";
+import { enterpriseTitles, projects, projectPath } from "@/lib/data";
 
 const choices = [
   {title:"Sliver", short:"Sliver", context:"Independent · Android"},
   {title:"Starpay App", short:"Starpay App", context:"Starpay · Native mobile"},
   {title:"Starpay Website (Revamp)", short:"Starpay Website", context:"Starpay · Web"},
-  {title:"STEP (Starpay Ticketing and Endorsement Platform)", short:"STEP", context:"Starpay · Enterprise"},
-  {title:"SPACE", short:"SPACE", context:"Starpay · Enterprise"},
+  {title:enterpriseTitles.requests, context:"Starpay · Enterprise"},
+  {title:enterpriseTitles.assets, context:"Starpay · Enterprise"},
 ];
 
 export function FeaturedPreview() {
@@ -23,9 +23,10 @@ export function FeaturedPreview() {
         {choices.map((choice,index) => {
           const project = projects.find(p => p.title === choice.title);
           if (!project) return null;
+          const label = choice.short ?? project.title;
           return (
             <article key={choice.title} className={index===0 ? "project-feature" : "project-row"}>
-              <Link href={projectPath(project)} className="project-visual link-visual" aria-label={`Explore ${choice.short}`}>
+              <Link href={projectPath(project)} className="project-visual link-visual" aria-label={`Explore ${label}`}>
                 {project.imagePresentation === "phone" ?
                   <PhoneMockup project={project} /> :
                   <ProjectImage project={project} sizes={index===0 ? "(max-width: 767px) 100vw, 620px" : "(max-width: 767px) 100vw, 300px"} className="object-contain" />
@@ -34,7 +35,7 @@ export function FeaturedPreview() {
               <div className="project-copy">
                 <p className="project-context">{choice.context} <span aria-hidden="true">·</span> {project.year}</p>
                 <h3 className={index===0 ? "feature-title" : "row-title"}>
-                  <Link href={projectPath(project)} className="title-link">{choice.short} <ArrowUpRight aria-hidden="true" size={18}/></Link>
+                  <Link href={projectPath(project)} className="title-link">{label} <ArrowUpRight aria-hidden="true" size={18}/></Link>
                 </h3>
                 <p className="mt-2 text-muted-foreground leading-relaxed">{project.summary ?? project.description}</p>
                 <p className="mt-3 text-sm text-foreground">{project.role}</p>

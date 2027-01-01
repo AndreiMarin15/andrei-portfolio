@@ -11,10 +11,10 @@ import uxsoc from "@/app/assets/images/uxsoc.png";
 import inventorymanagement from "@/app/assets/images/inventory-management.png";
 import dlsuorghub from "@/app/assets/images/dlsu-org-hub.png";
 import planningPoker from "@/app/assets/images/planning-poker.png";
-import step from "@/app/assets/images/step.svg";
+import approvalsDashboard from "@/app/assets/images/approvals-dashboard.svg";
 import sliver from "@/app/assets/images/sliver.svg";
 import sliverLight from "@/app/assets/images/sliver-light.svg";
-import space from "@/app/assets/images/space.svg";
+import inventoryDashboard from "@/app/assets/images/inventory-dashboard.svg";
 
 export const personalInfo = {
   name: "Andrei Marin",
@@ -112,13 +112,19 @@ export function projectPath(project) {
   return `/projects/${projectAnchor(project).slice("project-".length)}`;
 }
 
+// Use descriptive public labels rather than internal product names.
+export const enterpriseTitles = {
+  requests: "Request & Approval Platform",
+  assets: "Asset Management System",
+};
+
 // Keep the public Work view focused on recent, representative work.
 export const curatedProjectTitles = [
   "Sliver",
   "Starpay App",
   "Starpay Website (Revamp)",
-  "STEP (Starpay Ticketing and Endorsement Platform)",
-  "SPACE",
+  enterpriseTitles.requests,
+  enterpriseTitles.assets,
   "OnYou (with Tolstoy)",
 ];
 
@@ -202,12 +208,13 @@ export const projects = [
     featured: true,
   },
   {
-  title: "STEP (Starpay Ticketing and Endorsement Platform)",
+  title: enterpriseTitles.requests,
+  slug: "request-approval-platform",
   description: "Enterprise approval workflow platform replacing paper requests with multi-level approval chains, role-based access, and real-time notifications.",
-    summary: "Digital request and approval platform with multi-level approvals, role-based access and live notifications",
+    summary: "Employees submit requests, track each approval and get notified when the status changes.",
   role: "Lead / Full-Stack Developer",
-  image: step,
-  imageAlt: "STEP request management dashboard recreated with entirely fictional sample data",
+  image: approvalsDashboard,
+  imageAlt: "Request management dashboard recreated with entirely fictional sample data",
   imageCaption: "Recreated dashboard · Fictional data only",
   technologies: ["Next.js", "Go", "Gin", "PostgreSQL", "TanStack Query", "Zustand", "shadcn/ui", "JWT Auth", "WebSockets"],
   github: null,
@@ -216,14 +223,14 @@ export const projects = [
   featured: true,
   },
   {
-    title: "SPACE",
-    slug: "space",
+    title: enterpriseTitles.assets,
+    slug: "asset-management-system",
     description:
-      "Took end-to-end ownership of a company-wide asset and inventory management platform. SPACE covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
-    summary: "Enterprise asset and inventory platform with cross-team notifications, role-based access, and QR asset lookup",
+      "Took end-to-end ownership of a company-wide asset and inventory management platform. It covers hardware, software, equipment, and other asset categories. When new assets are registered, relevant teams such as IT and Finance receive notifications to complete their respective technical or financial information. Role-based access, an asset overview dashboard, activity tracking, and generated QR codes let employees scan and view their asset details.",
+    summary: "IT and Finance maintain a shared inventory. Employees scan QR codes to look up their assigned assets.",
     role: "Lead / Full-Stack Developer",
-    image: space,
-    imageAlt: "SPACE asset management dashboard recreated with entirely fictional sample data",
+    image: inventoryDashboard,
+    imageAlt: "Asset management dashboard recreated with entirely fictional sample data",
     imageCaption: "Recreated dashboard · Fictional data only",
     technologies: ["Asset management", "Role-based access", "QR codes", "Notifications"],
     github: null,

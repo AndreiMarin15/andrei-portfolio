@@ -22,7 +22,8 @@ of shipped work, and find the résumé or contact details quickly.
   recognizable; use a clear selected state, accessible names, visible keyboard
   focus, 44px targets and reduced-motion preferences.
 - Product screenshots and mockups do the visual work. Preserve the fictional
-  data captions on STEP/SPACE. Do not disclose confidential company materials.
+  data captions on both enterprise dashboards. Use generic project names in
+  copy, URLs, assets and the CV. Do not disclose confidential company materials.
 - Keep Projects/Experience/Skills tabs and anchors, project image and detail
   dialogs, theme switch, contact flow and public résumé path intact.
 
@@ -45,7 +46,7 @@ favicon, a name-led masthead and the previously approved tagline. Give every
 project its own shareable page; featured projects use the confirmed case-study
 material, while archive projects retain their existing factual descriptions.
 The Sliver prototype demonstrates its actual navigation concept with fictional
-sample apps. STEP, SPACE and Planning Poker use small conceptual process
+sample apps. The two enterprise projects and Planning Poker use small conceptual process
 diagrams, never internal workflow data. Do not create fictional performance
 numbers, testimonials or customer stories.
 

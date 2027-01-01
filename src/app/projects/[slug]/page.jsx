@@ -5,7 +5,7 @@ import { ProjectImage } from "@/components/ProjectImage";
 import { PhoneMockup } from "@/components/PhoneMockup";
 import { Monogram } from "@/components/Monogram";
 import { SliverInteraction } from "@/components/SliverInteraction";
-import { projects, projectAnchor, projectPath, isCuratedProject, projectIndexPath, curatedProjectTitles } from "@/lib/data";
+import { enterpriseTitles, projects, projectAnchor, projectPath, isCuratedProject, projectIndexPath, curatedProjectTitles } from "@/lib/data";
 import { projectDetails } from "@/lib/project-details";
 
 const sectionLabels = [["problem","The problem"],["contribution","My contribution"],["technical","Technical approach"],["outcome","Result and scope"]];
@@ -23,12 +23,12 @@ export async function generateMetadata({params}) {
 }
 
 const flows = {
-  "STEP (Starpay Ticketing and Endorsement Platform)": {
+  [enterpriseTitles.requests]: {
     heading:"From paper request to digital approval",
     caption:"Conceptual process diagram · not a screenshot or internal workflow record.",
     steps:[["Submit","A requester creates a ticket."],["Route","Approvals follow defined roles."],["Track","Status and SLA views show where the ticket stands."]],
   },
-  SPACE: {
+  [enterpriseTitles.assets]: {
     heading:"Collect details where they belong",
     caption:"Conceptual process diagram · no company asset information.",
     steps:[["Register","A new asset enters the platform."],["Notify","IT and Finance receive prompts for their respective information."],["Look up","Employees can use a QR code to retrieve asset details."]],
@@ -69,15 +69,13 @@ export default async function ProjectPage({params}) {
   const index = group.indexOf(project);
   const previous = group[index-1];
   const next = group[(index+1)%group.length];
-  const shortTitle = project.title.startsWith("STEP (") ? "STEP" : project.title;
   return (
     <article className="portfolio-shell py-8 sm:py-12">
       <Link href={projectIndexPath(project)} className="text-action text-muted-foreground"><ArrowLeft size={16} aria-hidden="true"/> {curated ? "All work" : "Project archive"}</Link>
       <header className="case-header">
         <div>
           <p className="case-meta">{project.role} <span aria-hidden="true">·</span> {project.year}</p>
-          <h1 className="display-title mt-3">{shortTitle}</h1>
-          {shortTitle!==project.title && <p className="mt-2 text-sm text-muted-foreground">Starpay Ticketing and Endorsement Platform</p>}
+          <h1 className="display-title mt-3">{project.title}</h1>
           <p className="case-lede">{project.summary ?? project.description}</p>
         </div>
         <div className="case-links">
@@ -92,7 +90,7 @@ export default async function ProjectPage({params}) {
             <ProjectImage project={project} priority sizes="(max-width: 767px) 100vw, 1040px" className="object-contain"/>}
         </div>
         <figcaption className="case-caption">
-          {project.imageCaption ?? (project.title==="Sliver" ? "Product illustration · Favorites and A–Z navigation" : project.imageAlt ?? `Project view · ${shortTitle}`)}
+          {project.imageCaption ?? (project.title==="Sliver" ? "Product illustration · Favorites and A–Z navigation" : project.imageAlt ?? `Project view · ${project.title}`)}
         </figcaption>
       </figure>}
       {project.title==="Sliver" && <section className="case-inset case-demo-layout" aria-labelledby="demo-title">

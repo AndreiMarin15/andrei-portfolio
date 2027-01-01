@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
-<title id="title">STEP approvals dashboard — demonstration data</title><desc id="desc">Recreated request workflow with entirely fictional counts, sample ticket IDs, generic requests, approval stages and SLA indicators. No actual company records.</desc>
+<title id="title">Request &amp; Approval Platform dashboard — demonstration data</title><desc id="desc">Recreated request workflow with entirely fictional counts, sample ticket IDs, generic requests, approval stages and SLA indicators. No actual company records.</desc>
 <g font-family="Inter, Arial, sans-serif">
 <rect x="0" y="0" width="1440" height="900" rx="0" fill="#f7f8fa" stroke="none" stroke-width="1"/>
 <rect x="0" y="0" width="245" height="900" rx="0" fill="#f4f6f8" stroke="none" stroke-width="1"/>
 <line x1="245" y1="0" x2="245" y2="900" stroke="#e4eaf1" stroke-width="1"/>
 <rect x="25" y="22" width="40" height="40" rx="10" fill="#113a95" stroke="none" stroke-width="1"/>
 <path d="M35 43h19M44 33v19" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-<text x="75" y="43" font-size="26" fill="#153b98" font-weight="700" text-anchor="start">STEP</text>
+<text x="75" y="43" font-size="23" fill="#153b98" font-weight="700" text-anchor="start">Approvals</text>
 <text x="75" y="62" font-size="11" fill="#64748b" font-weight="500" text-anchor="start">Request management</text>
 <rect x="14" y="84" width="217" height="42" rx="9" fill="#e7edf6" stroke="none" stroke-width="1"/>
 <rect x="14" y="91" width="3" height="28" rx="1.5" fill="#153b98" stroke="none" stroke-width="1"/>
